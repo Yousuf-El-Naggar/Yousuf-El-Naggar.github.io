@@ -1,4 +1,4 @@
-:root{color-scheme:light;--ink:#2d1b4e;--soft:#5d4c7a;--red:#c63a32;--pink:#f8d3d6;--blush:#fdf3f1;--butter:#fbe5a3;--teal:#1f7474;--hand:"Caveat","Segoe Print",cursive}
+:root{color-scheme:light;--ink:#2d1b4e;--soft:#5d4c7a;--red:#c63a32;--pink:#f8d3d6;--blush:#fdf3f1;--butter:#fbe5a3;--teal:#1f7474;--card:#fffdfb;--hand:"Caveat","Segoe Print",cursive}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:24px}
 body{margin:0;background:#fff;color:var(--ink);font:18px/1.65 "Figtree",system-ui,sans-serif;overflow-x:clip}
@@ -23,23 +23,22 @@ nav a:hover{text-decoration:underline}
 .btn{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border-radius:25px;background:var(--ink);color:#fff;font-weight:600;text-decoration:none}
 .btn:hover{background:var(--red);color:#fff}
 /* home */
-.hero{background:var(--pink);display:grid;grid-template-columns:minmax(0,6fr) minmax(0,7fr);align-items:center;gap:32px;overflow:hidden;padding-block:8px 0}
-.hero p{font-size:20px;margin:22px 0}
-.hero .note{font-size:31px;margin-bottom:28px;rotate:-1.5deg}
-.hero>div{padding-bottom:48px}
-.hero img{width:118%;max-width:none}
-.story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 72px;align-items:center;padding-block:clamp(48px,7vw,92px) 0}
-.story figure{margin:0;position:relative}
-.story figure img{width:100%;border-radius:28px}
-.story figcaption{margin-top:12px;padding-inline:8px}
-.story.flip figure{order:2}
-.story p+p,.story h2+p,.story h3+p{margin-top:16px}
-.more{display:inline-block;padding-block:8px;font-weight:600}
-.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 56px;padding-block:clamp(56px,7vw,92px)}
-.pair img{width:100%;border-radius:28px;margin-bottom:22px}
-.pair p{margin-top:10px}
-.next{background:var(--butter);padding-block:clamp(48px,6vw,76px)}
-.next p{margin-top:16px;font-size:20px}
+.hero{position:relative;isolation:isolate;overflow:hidden;background:var(--pink);min-height:min(100svh,1100px);display:flex;flex-direction:column}
+.hero picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
+.hero header{background:var(--card);border-radius:34px;margin:16px max(16px,calc((100vw - 1208px)/2)) 0;padding:5px 26px}
+.hello{flex:1;display:grid;justify-items:center;align-content:center;text-align:center;padding:12px 20px clamp(150px,24vh,230px)}
+.hello h1{font-size:clamp(48px,8.4vw,112px);letter-spacing:-.02em}
+.hello p{font-size:clamp(19px,1.8vw,23px);line-height:1.5;margin-top:20px;max-width:34ch}
+.hello .note{font-size:clamp(29px,2.8vw,38px);margin:18px 0 26px;rotate:-1.5deg}
+.projects{padding-block:clamp(52px,7vw,92px) 0}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 36px;margin-top:36px}
+.card{display:flex;flex-direction:column;color:var(--ink);text-decoration:none}
+.card img{width:100%;border-radius:26px;margin-bottom:20px;transition:rotate .25s,translate .25s}
+a.card:hover{color:var(--ink)}
+a.card:hover img{rotate:-1.2deg;translate:0 -5px}
+a.card:hover h3{text-decoration:underline;text-underline-offset:4px}
+.card p{margin:8px 0 10px}
+.card span{margin-top:auto;font:600 24px/1.2 var(--hand);color:var(--teal)}
 .about{padding-block:clamp(52px,7vw,92px);display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:36px 80px}
 .about p{margin-top:18px}
 .about ul{list-style:none;margin:16px 0 0;padding:0}
@@ -62,6 +61,8 @@ footer a{color:inherit}
 .doc article{max-width:780px;margin-inline:auto}
 .doc article>*{margin-block:0 20px}
 .doc article h1{font-size:clamp(36px,4.6vw,54px);margin-top:44px}
+.doc article .pics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;max-width:none}
+.pics img{width:100%}
 .doc article h2{margin:54px 0 14px;font-size:31px}
 .doc article h3{margin:32px 0 10px}
 .doc article li{margin-block:7px;max-width:62ch}
@@ -76,6 +77,7 @@ footer a{color:inherit}
 .doc article pre{background:var(--ink);color:#fff;padding:18px 22px;border-radius:18px;overflow-x:auto;font-size:15px}
 code{font-family:ui-monospace,Consolas,monospace;font-size:.9em}
 .scroll{overflow-x:auto}
-@media(max-width:860px){.hero,.story,.about{grid-template-columns:minmax(0,1fr)}.story.flip figure{order:0}.hero>div{padding-bottom:0}.hero img{width:112%;margin-left:-4%}}
-@media(max-width:620px){body{font-size:17px}.pair{grid-template-columns:minmax(0,1fr)}.note{font-size:25px}.doc article p:has(img){overflow-x:auto}.doc article p img{max-width:none;width:720px}.doc article table{font-size:16px}.doc article td,.doc article th{padding-right:12px;min-width:6.5em}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-width:940px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.about{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.hello{padding-bottom:clamp(190px,32vh,300px)}}
+@media(max-width:620px){body{font-size:17px}.grid{grid-template-columns:minmax(0,1fr)}.note{font-size:25px}.doc article p:not(.pics):has(img){overflow-x:auto}.doc article p:not(.pics) img{max-width:none;width:720px}.doc article .pics{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:78%;overflow-x:auto;scroll-snap-type:x mandatory}.pics img{scroll-snap-align:start}.hero header{border-radius:26px;padding:8px 20px}.doc article table{font-size:16px}.doc article td,.doc article th{padding-right:12px;min-width:6.5em}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card img{transition:none}}

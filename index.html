@@ -10,57 +10,57 @@
 </head>
 <body>
 <a class="skip" href="#projects">Skip to projects</a>
-<header><a href="index.html">Yousuf El-Naggar</a><nav aria-label="Main"><a href="#projects">Projects</a><a href="#about">About</a><a href="#contact">Contact</a></nav></header>
-<main>
-<section class="hero">
-  <div>
+<div class="hero">
+  <picture><source media="(max-width:760px)" srcset="assets/art/hero-tall.svg"><img src="assets/art/hero.svg" width="1600" height="900" alt=""></picture>
+  <header><a href="index.html">Yousuf El-Naggar</a><nav aria-label="Main"><a href="#projects">Projects</a><a href="#about">About</a><a href="#contact">Contact</a></nav></header>
+  <div class="hello">
     <h1>Hi, I'm Yousuf.</h1>
-    <p>I'm studying electrical engineering at Dalhousie University in Halifax. I build circuits and write software, mostly for medical problems.</p>
+    <p>I'm an electrical engineering student in Halifax, building circuits and software for medicine.</p>
     <p class="note">Looking for a Summer 2027 co-op!</p>
-    <a class="btn" href="#projects">See what I've made</a>
+    <a class="btn" href="#projects">See my projects</a>
   </div>
-  <img src="assets/art/hero.svg" width="900" height="760" alt="Drawing of red blood cells around a white blood cell, with one cell circled in pencil">
-</section>
-
-<section class="story" id="projects">
-  <figure><img src="assets/art/cells.svg" width="720" height="520" alt="Drawing of blood cells with two of them circled"><figcaption class="note">Found one. And another.</figcaption></figure>
-  <div>
-    <h2>Teaching a computer to count blood cells</h2>
-    <p>Counting cells under a microscope is slow, and it's easy to lose track. I wrote a Python program that finds the cells in an image, counts them, and points out any that look unusual so a person can take a closer look.</p>
-    <p>It uses OpenCV and rules I set by hand. I haven't measured its accuracy yet, so that comes next.</p>
-    <a class="more" href="projects/blood-cell-detection/index.html">How the blood cell detector works</a>
+</div>
+<main>
+<section class="projects" id="projects">
+  <h2>My projects</h2>
+  <div class="grid">
+    <a class="card" href="projects/blood-cell-detection/index.html">
+      <img src="assets/art/cells.svg" width="720" height="520" alt="Drawing of blood cells, two of them circled">
+      <h3>Blood cell detector</h3>
+      <p>Finds and counts blood cells in microscope images, and points out any that look unusual.</p>
+      <span>Python, OpenCV</span>
+    </a>
+    <a class="card" href="projects/surge-biosensing-board/index.html">
+      <img src="assets/art/filter.svg" width="720" height="520" alt="Sketch of an op-amp filter smoothing a noisy signal">
+      <h3>EEG filter board</h3>
+      <p>An analog filter for tiny brain signals. Our team took third place at the SURGE Innovation Hackathon.</p>
+      <span>Circuit design, MATLAB</span>
+    </a>
+    <a class="card" href="projects/embedded-systems/index.html">
+      <img src="assets/art/arduino.svg" width="720" height="520" alt="Drawing of an Arduino Nano wired to an ultrasonic sensor">
+      <h3>Arduino projects</h3>
+      <p>Small builds with gyroscopes, ultrasonic sensors, multiplexers and keypads.</p>
+      <span>C, C++, AVR Assembly</span>
+    </a>
+    <a class="card" href="projects/fsae-electrical/index.html">
+      <img src="assets/art/car.svg" width="720" height="520" alt="Drawing of a race car with its wiring showing">
+      <h3>Formula SAE wiring</h3>
+      <p>I built part of the car's electrical wiring and checked its specifications against the rules.</p>
+      <span>Wiring, rules review</span>
+    </a>
+    <a class="card" href="projects/pytorch-imaging/index.html">
+      <img src="assets/art/network.svg" width="720" height="520" alt="Drawing of a small neural network looking at a blood cell">
+      <h3>Machine learning for blood cells</h3>
+      <p>Planned. A trained model to test against my first blood cell detector.</p>
+      <span>PyTorch, learning now</span>
+    </a>
+    <div class="card">
+      <img src="assets/art/next.svg" width="720" height="520" alt="Drawing of an empty page and a pencil">
+      <h3>The next one</h3>
+      <p>This space is saved for whatever I build next.</p>
+      <span>To be decided</span>
+    </div>
   </div>
-</section>
-
-<section class="story flip">
-  <figure><img src="assets/art/filter.svg" width="720" height="520" alt="Sketch of an op-amp filter with a noisy signal going in and a smooth one coming out"><figcaption class="note">Messy signal in, cleaner signal out. That's the idea.</figcaption></figure>
-  <div>
-    <h2>A filter for brain signals, and third place</h2>
-    <p>At the SURGE Innovation Hackathon, my team designed a board to teach students about biosensing. I worked on the analog bandpass filter, which is there to cut the noise around tiny EEG signals.</p>
-    <p>I checked the design in MATLAB, and we presented it to a panel of specialist judges. We didn't have the module we needed to test the whole board, so the filter hasn't been proven on real hardware yet.</p>
-    <a class="more" href="projects/surge-biosensing-board/index.html">Read the hackathon story</a>
-  </div>
-</section>
-
-<section class="pair">
-  <div>
-    <img src="assets/art/arduino.svg" width="720" height="520" alt="Drawing of an Arduino Nano wired to an ultrasonic sensor">
-    <h3>Small things with an Arduino</h3>
-    <p>Projects with gyroscopes, ultrasonic sensors, multiplexers and keypads. I've written them in C and C++, and in AVR Assembly to get closer to the chip.</p>
-    <a class="more" href="projects/embedded-systems/index.html">See the Arduino projects</a>
-  </div>
-  <div>
-    <img src="assets/art/car.svg" width="720" height="520" alt="Drawing of a small race car with its wiring showing">
-    <h3>Wiring on a race car</h3>
-    <p>For Formula SAE, I built part of the car's electrical wiring and checked its specifications against the competition's rules.</p>
-    <a class="more" href="projects/fsae-electrical/index.html">See what I did on the car</a>
-  </div>
-</section>
-
-<section class="next">
-  <h2>What I'm working on next</h2>
-  <p>I'm learning PyTorch. The plan is to train a model to find blood cells, then test it against my first version on the same images. I haven't started building it yet.</p>
-  <a class="more" href="projects/pytorch-imaging/index.html">Read the plan</a>
 </section>
 
 <section class="about" id="about">

@@ -6,12 +6,16 @@ An analog bandpass filter, designed to reduce out-of-band noise in EEG signals, 
 | --- | --- |
 | **Status** | Designed and analysed in theory. Not tested in hardware |
 | **My part** | The analog bandpass filter |
-| **Tools** | Analog circuit design, MATLAB |
-| **Result** | Third place, presented to a panel of specialist judges |
+| **Tools** | Circuit design, MATLAB |
+| **Result** | Third place at the SURGE Innovation Hackathon |
 
-![Intended signal path: EEG electrodes, then the analog bandpass filter, which was my part, then an ESP or similar module, which we did not have for testing.](../../assets/diagrams/surge-signal-path.svg)
+## Pictures
 
-## Engineering problem
+<img src="images/picture-1.svg" width="32%" alt="Placeholder: the circuit board">
+<img src="images/picture-2.svg" width="32%" alt="Placeholder: the filter schematic">
+<img src="images/picture-3.svg" width="32%" alt="Placeholder: our presentation to the judges">
+
+## The problem
 
 EEG electrodes on the scalp pick up signals [measured in microvolts](https://www.medicine.mcgill.ca/physio/vlab/biomed_signals/eeg_n.htm). Noise can easily be larger than the signal itself. Slow drift comes from the electrodes and from movement, and higher-frequency noise comes from muscles and nearby electronics.
 
@@ -20,14 +24,16 @@ Much of that noise sits at frequencies outside the range of interest. A bandpass
 - Large out-of-band noise uses up the converter's input range and leaves less resolution for the EEG.
 - Noise above half the sampling rate folds back into the EEG band during sampling. Software can't remove it afterwards.
 
-## Objectives
+### Goals
 
 - Design an analog bandpass filter suited to EEG signals.
 - Analyse its expected behaviour before building it.
 - Fit it into a board concept that students could learn from.
 - Explain the design clearly to a panel of judges.
 
-## Design approach
+## What I did
+
+![Intended signal path: EEG electrodes, then the analog bandpass filter, which was my part, then an ESP or similar module, which we did not have for testing.](../../assets/diagrams/surge-signal-path.svg)
 
 A bandpass filter is described by a few quantities, and each one is a design decision:
 
@@ -44,21 +50,13 @@ A bandpass filter is described by a few quantities, and each one is a design dec
 
 > **To be added:** the filter topology, cutoff frequencies, order, gain, component values, and the reason for each choice.
 
-## Schematic
-
-> **To be added:** the filter schematic, in `schematics/`.
-
-## MATLAB analysis
+### MATLAB analysis
 
 I used MATLAB to analyse the filter's theoretical values and efficiency.
 
 > **To be added:** the MATLAB script and its plots, in `analysis/`. The most useful plots are gain against frequency with the cutoffs marked, and the change in cutoff when parts vary within their tolerance.
 
-## Board and presentation
-
-> **To be added:** photographs of the circuit board and of the presentation, in `images/`.
-
-## What was and wasn't validated
+## Testing and results
 
 | Claim | Evidence |
 | --- | --- |
@@ -70,17 +68,19 @@ I used MATLAB to analyse the filter's theoretical values and efficiency.
 
 We didn't have an ESP or similar module during the event, so we couldn't test the complete system. The results here are theoretical.
 
-## How I would test it
+### What I learned
+
+> **To be added:** two or three sentences in my own words on the hardest design decision, and on working with the team under time pressure.
+
+## What's next
+
+This is how I would test the filter:
 
 1. **Bench response.** Feed in a sine wave from a signal generator, step through the frequencies, and measure input and output on an oscilloscope. Compare the measured gain with the MATLAB curve.
 2. **Tolerance check.** Measure the real component values and see whether they explain any difference.
 3. **Noise floor.** Short the input and measure the output noise. It has to be small compared with an EEG signal at that point in the circuit.
 4. **Simulated EEG.** Play a recorded, public EEG signal through a voltage divider with noise added, and compare the output with the original.
 5. **People come last.** Connecting electrodes to a person needs battery power, proper isolation, current limiting and supervision.
-
-## What I learned
-
-> **To be added:** two or three sentences in my own words on the hardest design decision, and on working with the team under time pressure.
 
 ## References
 

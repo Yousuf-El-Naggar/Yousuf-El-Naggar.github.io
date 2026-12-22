@@ -12,7 +12,7 @@
 <a class="skip" href="#content">Skip to content</a>
 <header><a href="../../index.html">Yousuf El-Naggar</a><nav aria-label="Main"><a href="../../index.html#projects">Projects</a><a href="../../index.html#about">About</a><a href="../../index.html#contact">Contact</a></nav></header>
 <main class="doc">
-
+<div class="cover" style="--cover:#e2d6f4"><img src="../../assets/art/network.svg" width="720" height="520" alt=""></div>
 <article id="content">
 <h1 id="pytorch-blood-cell-detection">PyTorch blood cell detection</h1>
 <p><strong>Planned. Development hasn't started, and there are no results yet.</strong></p>
@@ -27,50 +27,47 @@
 <tbody>
 <tr>
 <td><strong>Status</strong></td>
-<td>Planned. I'm currently learning PyTorch</td>
+<td>Planned. Not started</td>
 </tr>
 <tr>
-<td><strong>Builds on</strong></td>
-<td>Blood cell detection with OpenCV</td>
+<td><strong>My part</strong></td>
+<td>Everything. It's a personal project</td>
 </tr>
 <tr>
-<td><strong>Planned tools</strong></td>
-<td>Python, PyTorch, torchvision, OpenCV</td>
+<td><strong>Tools</strong></td>
+<td>PyTorch, torchvision, Python</td>
+</tr>
+<tr>
+<td><strong>Result</strong></td>
+<td>None yet</td>
 </tr>
 </tbody>
 </table></div>
-<p><img alt="Planned flow: labelled images, then training, then a tested detector, then a comparison with the OpenCV version. Every stage is marked as planned." src="../../assets/diagrams/pytorch-plan.svg" /></p>
-<h2 id="question-to-answer">Question to answer</h2>
+<h2 id="pictures">Pictures</h2>
+<p class="pics"><img src="images/picture-1.svg" width="32%" alt="Placeholder: labelled training data">
+<img src="images/picture-2.svg" width="32%" alt="Placeholder: the model diagram">
+<img src="images/picture-3.svg" width="32%" alt="Placeholder: the comparison with OpenCV"></p>
+<h2 id="the-problem">The problem</h2>
 <p>On the same images, does a trained detector make fewer errors than my hand-written rules, and on which kinds of image does the difference show?</p>
-<h2 id="objectives">Objectives</h2>
+<h3 id="goals">Goals</h3>
 <ul>
 <li>Train a detector for blood cells on public, labelled images.</li>
 <li>Compare it fairly with the OpenCV version.</li>
 <li>Study whether it can separate usual from unusual cells, if suitable labels exist.</li>
 </ul>
-<h2 id="intended-approach">Intended approach</h2>
+<h2 id="what-ill-do">What I'll do</h2>
+<p><img alt="Planned flow: labelled images, then training, then a tested detector, then a comparison with the OpenCV version. Every stage is marked as planned." src="../../assets/diagrams/pytorch-plan.svg" /></p>
 <ol>
 <li><strong>Start from a pretrained model.</strong> Labelled blood cell sets are small, so fine-tuning is more realistic than training from nothing. The <a href="https://docs.pytorch.org/tutorials/intermediate/torchvision_tutorial.html">torchvision detection tutorial</a> is my starting point.</li>
 <li><strong>Keep the first version simple.</strong> One model, one class ("cell") and the default settings, so there's a working result to improve.</li>
 <li><strong>Use augmentation that matches reality.</strong> Flips, rotations, and small brightness and colour changes, because smears have no "up" and staining varies.</li>
 <li><strong>Treat unusual cells as a separate step.</strong> It's a different problem with different labels, and it only makes sense once detection works.</li>
 </ol>
-<h2 id="model-architecture">Model architecture</h2>
+<h3 id="model-architecture">Model architecture</h3>
 <blockquote>
 <p><strong>To be added:</strong> the architecture diagram, once a model has been chosen and trained.</p>
 </blockquote>
-<h2 id="milestones">Milestones</h2>
-<ul>
-<li>Finish the PyTorch basics: tensors, datasets, training loops</li>
-<li>Evaluate the OpenCV version, so there's a baseline</li>
-<li>Choose a dataset, check its labels and licence, and fix the split</li>
-<li>Overfit a handful of images, to prove the training code works</li>
-<li>Train the first full model</li>
-<li>Compare both versions on the held-out images</li>
-<li>Study the failures and write up the results</li>
-<li>Look into unusual cells</li>
-</ul>
-<h2 id="evaluation">Evaluation</h2>
+<h2 id="testing-and-results">Testing and results</h2>
 <p>The metrics, matching rule and comparison method are fixed in advance in the <a href="../blood-cell-detection/evaluation/index.html">evaluation plan</a>. This model will also report mean Average Precision, because it gives a confidence score for each detection.</p>
 <div class="scroll"><table>
 <thead>
@@ -103,7 +100,7 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="risks">Risks</h2>
+<h3 id="risks">Risks</h3>
 <div class="scroll"><table>
 <thead>
 <tr>
@@ -130,6 +127,17 @@
 </tr>
 </tbody>
 </table></div>
+<h2 id="whats-next">What's next</h2>
+<ul>
+<li>Finish the PyTorch basics: tensors, datasets, training loops</li>
+<li>Evaluate the OpenCV version, so there's a baseline</li>
+<li>Choose a dataset, check its labels and licence, and fix the split</li>
+<li>Overfit a handful of images, to prove the training code works</li>
+<li>Train the first full model</li>
+<li>Compare both versions on the held-out images</li>
+<li>Study the failures and write up the results</li>
+<li>Look into unusual cells</li>
+</ul>
 <h2 id="references">References</h2>
 <ul>
 <li>PyTorch, <a href="https://docs.pytorch.org/tutorials/intermediate/torchvision_tutorial.html">Object detection fine-tuning tutorial</a></li>

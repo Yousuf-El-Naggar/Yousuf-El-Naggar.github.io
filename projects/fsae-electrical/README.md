@@ -4,9 +4,22 @@ Formula SAE teams of students design and build a small race car that has to pass
 
 | | |
 | --- | --- |
-| **Type** | Team project |
-| **My part** | Part of the wiring scheme, and a review of the car's specifications against the rules |
-| **Skills** | Electrical wiring, reading technical rules, compliance review, teamwork |
+| **Status** | Team project |
+| **My part** | Part of the wiring, and a rules review |
+| **Tools** | Electrical wiring, Formula SAE rules |
+| **Result** | Contributed to the team's car |
+
+## Pictures
+
+<img src="images/picture-1.svg" width="32%" alt="Placeholder: the car">
+<img src="images/picture-2.svg" width="32%" alt="Placeholder: the wiring I worked on">
+<img src="images/picture-3.svg" width="32%" alt="Placeholder: the rules check">
+
+## The problem
+
+The car has to work, and it also has to satisfy every electrical rule before it's allowed to compete.
+
+Checking a design line by line against written requirements is a skill of its own. Medical devices are developed in a similar way: each requirement has to be traced to evidence that the design meets it.
 
 ## What I did
 
@@ -15,10 +28,10 @@ Formula SAE teams of students design and build a small race car that has to pass
 
 The complete electrical system was the work of the whole team.
 
-## Why it matters
+## Testing and results
 
-Checking a design line by line against written requirements is a skill of its own. Medical devices are developed in a similar way: each requirement has to be traced to evidence that the design meets it.
+> **To be added:** one example of a rule I checked, and what we found.
 
-## Details
+## What's next
 
-> **To be added:** the team and season, the part of the wiring I worked on, a diagram or photo the team is happy to share, and one example of a rule I checked and what we found.
+> **To be added:** the team and season, and which part of the wiring I worked on.

@@ -12,7 +12,7 @@ import markdown
 ROOT = Path(__file__).resolve().parent.parent
 REPO = "https://github.com/Yousuf-El-Naggar/Yousuf-El-Naggar.github.io/blob/main/"
 PAGES = [p for p in ROOT.glob("projects/**/README.md")
-         if "_template" not in p.parts and p.parent.name not in ("images", "schematics", "analysis")]
+         if "_template" not in p.parts and p.parent.name not in ("images", "analysis")]
 
 # Drawing and background colour at the top of each page
 COVERS = {
@@ -20,6 +20,7 @@ COVERS = {
     "projects/surge-biosensing-board": ("filter", "#fbe5a3"),
     "projects/embedded-systems": ("arduino", "#cde3f3"),
     "projects/fsae-electrical": ("car", "#ffd8bd"),
+    "projects/pytorch-imaging": ("network", "#e2d6f4"),
 }
 
 TEMPLATE = """<!DOCTYPE html>
@@ -65,6 +66,7 @@ def build(path):
     md = markdown.Markdown(extensions=["tables", "fenced_code", "toc", "sane_lists"])
     body = md.convert(text)
     body = re.sub(r'href="([^"]+)"', lambda m: fix_link(m, folder), body)
+    body = body.replace('<p><img src="images/', '<p class="pics"><img src="images/')
     body = body.replace("<table>", '<div class="scroll"><table>').replace("</table>", "</table></div>")
     root = "../" * len(Path(folder).parts)
     cover = ""

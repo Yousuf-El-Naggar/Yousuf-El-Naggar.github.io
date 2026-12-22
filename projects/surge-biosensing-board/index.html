@@ -34,30 +34,34 @@
 </tr>
 <tr>
 <td><strong>Tools</strong></td>
-<td>Analog circuit design, MATLAB</td>
+<td>Circuit design, MATLAB</td>
 </tr>
 <tr>
 <td><strong>Result</strong></td>
-<td>Third place, presented to a panel of specialist judges</td>
+<td>Third place at the SURGE Innovation Hackathon</td>
 </tr>
 </tbody>
 </table></div>
-<p><img alt="Intended signal path: EEG electrodes, then the analog bandpass filter, which was my part, then an ESP or similar module, which we did not have for testing." src="../../assets/diagrams/surge-signal-path.svg" /></p>
-<h2 id="engineering-problem">Engineering problem</h2>
+<h2 id="pictures">Pictures</h2>
+<p class="pics"><img src="images/picture-1.svg" width="32%" alt="Placeholder: the circuit board">
+<img src="images/picture-2.svg" width="32%" alt="Placeholder: the filter schematic">
+<img src="images/picture-3.svg" width="32%" alt="Placeholder: our presentation to the judges"></p>
+<h2 id="the-problem">The problem</h2>
 <p>EEG electrodes on the scalp pick up signals <a href="https://www.medicine.mcgill.ca/physio/vlab/biomed_signals/eeg_n.htm">measured in microvolts</a>. Noise can easily be larger than the signal itself. Slow drift comes from the electrodes and from movement, and higher-frequency noise comes from muscles and nearby electronics.</p>
 <p>Much of that noise sits at frequencies outside the range of interest. A bandpass filter keeps the wanted range and reduces what lies above and below it. Doing this in analog hardware, before the signal is digitized, matters for two reasons:</p>
 <ul>
 <li>Large out-of-band noise uses up the converter's input range and leaves less resolution for the EEG.</li>
 <li>Noise above half the sampling rate folds back into the EEG band during sampling. Software can't remove it afterwards.</li>
 </ul>
-<h2 id="objectives">Objectives</h2>
+<h3 id="goals">Goals</h3>
 <ul>
 <li>Design an analog bandpass filter suited to EEG signals.</li>
 <li>Analyse its expected behaviour before building it.</li>
 <li>Fit it into a board concept that students could learn from.</li>
 <li>Explain the design clearly to a panel of judges.</li>
 </ul>
-<h2 id="design-approach">Design approach</h2>
+<h2 id="what-i-did">What I did</h2>
+<p><img alt="Intended signal path: EEG electrodes, then the analog bandpass filter, which was my part, then an ESP or similar module, which we did not have for testing." src="../../assets/diagrams/surge-signal-path.svg" /></p>
 <p>A bandpass filter is described by a few quantities, and each one is a design decision:</p>
 <div class="scroll"><table>
 <thead>
@@ -90,20 +94,12 @@
 <blockquote>
 <p><strong>To be added:</strong> the filter topology, cutoff frequencies, order, gain, component values, and the reason for each choice.</p>
 </blockquote>
-<h2 id="schematic">Schematic</h2>
-<blockquote>
-<p><strong>To be added:</strong> the filter schematic, in <code>schematics/</code>.</p>
-</blockquote>
-<h2 id="matlab-analysis">MATLAB analysis</h2>
+<h3 id="matlab-analysis">MATLAB analysis</h3>
 <p>I used MATLAB to analyse the filter's theoretical values and efficiency.</p>
 <blockquote>
 <p><strong>To be added:</strong> the MATLAB script and its plots, in <code>analysis/</code>. The most useful plots are gain against frequency with the cutoffs marked, and the change in cutoff when parts vary within their tolerance.</p>
 </blockquote>
-<h2 id="board-and-presentation">Board and presentation</h2>
-<blockquote>
-<p><strong>To be added:</strong> photographs of the circuit board and of the presentation, in <code>images/</code>.</p>
-</blockquote>
-<h2 id="what-was-and-wasnt-validated">What was and wasn't validated</h2>
+<h2 id="testing-and-results">Testing and results</h2>
 <div class="scroll"><table>
 <thead>
 <tr>
@@ -135,7 +131,12 @@
 </tbody>
 </table></div>
 <p>We didn't have an ESP or similar module during the event, so we couldn't test the complete system. The results here are theoretical.</p>
-<h2 id="how-i-would-test-it">How I would test it</h2>
+<h3 id="what-i-learned">What I learned</h3>
+<blockquote>
+<p><strong>To be added:</strong> two or three sentences in my own words on the hardest design decision, and on working with the team under time pressure.</p>
+</blockquote>
+<h2 id="whats-next">What's next</h2>
+<p>This is how I would test the filter:</p>
 <ol>
 <li><strong>Bench response.</strong> Feed in a sine wave from a signal generator, step through the frequencies, and measure input and output on an oscilloscope. Compare the measured gain with the MATLAB curve.</li>
 <li><strong>Tolerance check.</strong> Measure the real component values and see whether they explain any difference.</li>
@@ -143,10 +144,6 @@
 <li><strong>Simulated EEG.</strong> Play a recorded, public EEG signal through a voltage divider with noise added, and compare the output with the original.</li>
 <li><strong>People come last.</strong> Connecting electrodes to a person needs battery power, proper isolation, current limiting and supervision.</li>
 </ol>
-<h2 id="what-i-learned">What I learned</h2>
-<blockquote>
-<p><strong>To be added:</strong> two or three sentences in my own words on the hardest design decision, and on working with the team under time pressure.</p>
-</blockquote>
 <h2 id="references">References</h2>
 <ul>
 <li>McGill Physiology Virtual Lab, <a href="https://www.medicine.mcgill.ca/physio/vlab/biomed_signals/eeg_n.htm">EEG</a></li>

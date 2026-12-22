@@ -4,14 +4,20 @@ Projects built on the Arduino Nano that read sensors and user input, written in 
 
 | | |
 | --- | --- |
-| **Status** | Built. Individual write-ups in progress |
-| **Board** | Arduino Nano |
-| **Languages** | C, C++, AVR Assembly |
-| **Parts** | Gyroscopes, ultrasonic sensors, multiplexers, keypads |
+| **Status** | Built. Write-ups still to come |
+| **My part** | My own projects |
+| **Tools** | Arduino Nano, C, C++, AVR Assembly |
+| **Result** | Measurements still to come |
 
-![Parts used across my Arduino projects: gyroscope, ultrasonic sensor, multiplexer and keypad, around an Arduino Nano.](../../assets/diagrams/embedded-parts.svg)
+## Pictures
 
-## The engineering in each part
+<img src="images/picture-1.svg" width="32%" alt="Placeholder: a finished build">
+<img src="images/picture-2.svg" width="32%" alt="Placeholder: a wiring diagram">
+<img src="images/picture-3.svg" width="32%" alt="Placeholder: a sensor test">
+
+## The problem
+
+Each part in these projects brings its own small engineering problem.
 
 | Part | The problem it poses |
 | --- | --- |
@@ -20,14 +26,23 @@ Projects built on the Arduino Nano that read sensors and user input, written in 
 | Multiplexer | Several signals share one pin. The program has to select a channel, let it settle, then read |
 | Keypad | Keys are wired as a grid to save pins. The program scans the rows and columns, and has to ignore contact bounce |
 
-## Why Assembly as well as C and C++
+## What I did
 
-C and C++ are faster to write and easier to maintain. AVR Assembly shows what the processor actually does: which registers are used, and how many clock cycles each step takes.
-
-## Projects
+![Parts used across my Arduino projects: gyroscope, ultrasonic sensor, multiplexer and keypad, around an Arduino Nano.](../../assets/diagrams/embedded-parts.svg)
 
 > **To be added:** one folder per project, each with a wiring diagram, commented code, a photo or short video, and one measurement, such as measured distance against true distance.
 
-## Link to medical devices
+### Why Assembly as well as C and C++
+
+C and C++ are faster to write and easier to maintain. AVR Assembly shows what the processor actually does: which registers are used, and how many clock cycles each step takes.
+
+## Testing and results
+
+> **To be added:** one measurement per project, such as measured distance against true distance.
+
+## What's next
+
+Write up each project with its code, wiring diagram and test result.
+### Link to medical devices
 
 Reading a sensor on time, handling bad readings and sharing limited pins are everyday problems in embedded medical devices too.
