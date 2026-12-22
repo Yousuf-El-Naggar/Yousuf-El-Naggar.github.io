@@ -1,0 +1,69 @@
+# PyTorch blood cell detection
+
+**Planned. Development hasn't started, and there are no results yet.**
+
+A machine learning detector that extends my [OpenCV blood cell program](../blood-cell-detection/README.md). The aim is to find out whether a trained model detects cells more reliably, and whether it can help pick out unusual ones.
+
+| | |
+| --- | --- |
+| **Status** | Planned. I'm currently learning PyTorch |
+| **Builds on** | Blood cell detection with OpenCV |
+| **Planned tools** | Python, PyTorch, torchvision, OpenCV |
+
+![Planned flow: labelled images, then training, then a tested detector, then a comparison with the OpenCV version. Every stage is marked as planned.](../../assets/diagrams/pytorch-plan.svg)
+
+## Question to answer
+
+On the same images, does a trained detector make fewer errors than my hand-written rules, and on which kinds of image does the difference show?
+
+## Objectives
+
+- Train a detector for blood cells on public, labelled images.
+- Compare it fairly with the OpenCV version.
+- Study whether it can separate usual from unusual cells, if suitable labels exist.
+
+## Intended approach
+
+1. **Start from a pretrained model.** Labelled blood cell sets are small, so fine-tuning is more realistic than training from nothing. The [torchvision detection tutorial](https://docs.pytorch.org/tutorials/intermediate/torchvision_tutorial.html) is my starting point.
+2. **Keep the first version simple.** One model, one class ("cell") and the default settings, so there's a working result to improve.
+3. **Use augmentation that matches reality.** Flips, rotations, and small brightness and colour changes, because smears have no "up" and staining varies.
+4. **Treat unusual cells as a separate step.** It's a different problem with different labels, and it only makes sense once detection works.
+
+## Model architecture
+
+> **To be added:** the architecture diagram, once a model has been chosen and trained.
+
+## Milestones
+
+- [ ] Finish the PyTorch basics: tensors, datasets, training loops
+- [ ] Evaluate the OpenCV version, so there's a baseline
+- [ ] Choose a dataset, check its labels and licence, and fix the split
+- [ ] Overfit a handful of images, to prove the training code works
+- [ ] Train the first full model
+- [ ] Compare both versions on the held-out images
+- [ ] Study the failures and write up the results
+- [ ] Look into unusual cells
+
+## Evaluation
+
+The metrics, matching rule and comparison method are fixed in advance in the [evaluation plan](../blood-cell-detection/evaluation/README.md). This model will also report mean Average Precision, because it gives a confidence score for each detection.
+
+| Measure | OpenCV | PyTorch |
+| --- | --- | --- |
+| F1 score | Not measured yet | Not built yet |
+| Mean absolute counting error | Not measured yet | Not built yet |
+| Mean Average Precision | Doesn't apply | Not built yet |
+| Time per image | Not measured yet | Not built yet |
+
+## Risks
+
+| Risk | Plan |
+| --- | --- |
+| Labels are incomplete | Review the test labels by hand before scoring |
+| The model memorizes a small dataset | Watch the validation loss, use augmentation, and stop early |
+| It only works on one dataset | Test on images from a second source |
+| No reliable labels for abnormal cells | Report detection only, and make no claim about abnormality |
+
+## References
+
+- PyTorch, [Object detection fine-tuning tutorial](https://docs.pytorch.org/tutorials/intermediate/torchvision_tutorial.html)

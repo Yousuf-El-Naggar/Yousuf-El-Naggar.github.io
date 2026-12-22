@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Yousuf El-Naggar | Engineering portfolio</title>
+<meta name="description" content="Yousuf El-Naggar, Electrical Engineering Co-op student at Dalhousie University. Projects in biomedical imaging, analog electronics and embedded systems.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Figtree:wght@400;600&family=Gabarito:wght@600&display=swap">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#projects">Skip to projects</a>
+<header><a href="index.html">Yousuf El-Naggar</a><nav aria-label="Main"><a href="#projects">Projects</a><a href="#about">About</a><a href="#contact">Contact</a></nav></header>
+<main>
+<section class="hero">
+  <div>
+    <h1>Hi, I'm Yousuf.</h1>
+    <p>I'm studying electrical engineering at Dalhousie University in Halifax. I build circuits and write software, mostly for medical problems.</p>
+    <p class="note">Looking for a Summer 2027 co-op!</p>
+    <a class="btn" href="#projects">See what I've made</a>
+  </div>
+  <img src="assets/art/hero.svg" width="900" height="760" alt="Drawing of red blood cells around a white blood cell, with one cell circled in pencil">
+</section>
+
+<section class="story" id="projects">
+  <figure><img src="assets/art/cells.svg" width="720" height="520" alt="Drawing of blood cells with two of them circled"><figcaption class="note">Found one. And another.</figcaption></figure>
+  <div>
+    <h2>Teaching a computer to count blood cells</h2>
+    <p>Counting cells under a microscope is slow, and it's easy to lose track. I wrote a Python program that finds the cells in an image, counts them, and points out any that look unusual so a person can take a closer look.</p>
+    <p>It uses OpenCV and rules I set by hand. I haven't measured its accuracy yet, so that comes next.</p>
+    <a class="more" href="projects/blood-cell-detection/index.html">How the blood cell detector works</a>
+  </div>
+</section>
+
+<section class="story flip">
+  <figure><img src="assets/art/filter.svg" width="720" height="520" alt="Sketch of an op-amp filter with a noisy signal going in and a smooth one coming out"><figcaption class="note">Messy signal in, cleaner signal out. That's the idea.</figcaption></figure>
+  <div>
+    <h2>A filter for brain signals, and third place</h2>
+    <p>At the SURGE Innovation Hackathon, my team designed a board to teach students about biosensing. I worked on the analog bandpass filter, which is there to cut the noise around tiny EEG signals.</p>
+    <p>I checked the design in MATLAB, and we presented it to a panel of specialist judges. We didn't have the module we needed to test the whole board, so the filter hasn't been proven on real hardware yet.</p>
+    <a class="more" href="projects/surge-biosensing-board/index.html">Read the hackathon story</a>
+  </div>
+</section>
+
+<section class="pair">
+  <div>
+    <img src="assets/art/arduino.svg" width="720" height="520" alt="Drawing of an Arduino Nano wired to an ultrasonic sensor">
+    <h3>Small things with an Arduino</h3>
+    <p>Projects with gyroscopes, ultrasonic sensors, multiplexers and keypads. I've written them in C and C++, and in AVR Assembly to get closer to the chip.</p>
+    <a class="more" href="projects/embedded-systems/index.html">See the Arduino projects</a>
+  </div>
+  <div>
+    <img src="assets/art/car.svg" width="720" height="520" alt="Drawing of a small race car with its wiring showing">
+    <h3>Wiring on a race car</h3>
+    <p>For Formula SAE, I built part of the car's electrical wiring and checked its specifications against the competition's rules.</p>
+    <a class="more" href="projects/fsae-electrical/index.html">See what I did on the car</a>
+  </div>
+</section>
+
+<section class="next">
+  <h2>What I'm working on next</h2>
+  <p>I'm learning PyTorch. The plan is to train a model to find blood cells, then test it against my first version on the same images. I haven't started building it yet.</p>
+  <a class="more" href="projects/pytorch-imaging/index.html">Read the plan</a>
+</section>
+
+<section class="about" id="about">
+  <div>
+    <h2>A bit about me</h2>
+    <p>I'm in my third year of the Electrical Engineering Co-op program at Dalhousie. I'm most interested in the places where electronics meets the body: medical imaging, biosignals, neural engineering and medical robotics.</p>
+    <p>After my degree, I'd like to do a Master's in Biomedical Engineering. Until then, I want to learn from people who build and test real devices.</p>
+  </div>
+  <div class="side">
+    <h3>What I work with</h3>
+    <ul>
+      <li>Python and OpenCV</li>
+      <li>MATLAB</li>
+      <li>C, C++ and AVR Assembly</li>
+      <li>Analog filters and circuit design</li>
+      <li>Arduino, sensors and wiring</li>
+      <li>PyTorch, which I'm learning now</li>
+    </ul>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <h2>Let's talk</h2>
+  <p>If you're hiring for Summer 2027, or just want to ask about a project, email me at <a href="mailto:youelnaggar@gmail.com">youelnaggar@gmail.com</a>.</p>
+  <div class="acts"><a class="btn" href="https://www.linkedin.com/in/yousuf-el-naggar/">LinkedIn</a><a class="btn" href="https://github.com/Yousuf-El-Naggar">GitHub</a></div>
+</section>
+</main>
+<footer><span>Yousuf El-Naggar, Halifax, Nova Scotia</span><a href="https://github.com/Yousuf-El-Naggar/Yousuf-El-Naggar.github.io">The code behind this site</a></footer>
+</body>
+</html>
