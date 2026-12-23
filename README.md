@@ -12,7 +12,7 @@ I'm a third-year Electrical Engineering Co-op student at Dalhousie University in
 | --- | --- | --- | --- |
 | [Blood cell detection and analysis](projects/blood-cell-detection/README.md) | Detects and counts blood cells in microscope images and flags unusual ones | Python, OpenCV | Working, formal evaluation not done yet |
 | [Educational biosensing board](projects/surge-biosensing-board/README.md) | Analog bandpass filter for EEG signals. Third place, SURGE Innovation Hackathon | Analog design, MATLAB | Designed and analysed in theory, not tested in hardware |
-| [Arduino embedded systems](projects/embedded-systems/README.md) | Sensor and input projects on the Arduino Nano | C, C++, AVR Assembly | Built, write-ups in progress |
+| [Tremor measurement with a gyroscope](projects/tremor-measurement/README.md) | A wrist sensor that measures how fast and how strongly a hand shakes | Arduino Nano, gyroscope, Python | Planned, not built yet |
 | [ECG front end with on-chip heartbeat detection](projects/ecg-front-end/README.md) | A circuit for small heart signals, with heartbeat detection on an Arduino Nano | Analog design, PCB layout, C++ | Planned, not built yet |
 | [PyTorch imaging](projects/pytorch-imaging/README.md) | A learned detector to compare against my OpenCV program | PyTorch | Planned, not started |
 
@@ -20,7 +20,7 @@ I'm a third-year Electrical Engineering Co-op student at Dalhousie University in
 
 - **Medical devices and instrumentation:** the [biosensing board](projects/surge-biosensing-board/README.md), then the [ECG front end](projects/ecg-front-end/README.md) I'm planning.
 - **Imaging, computer vision and machine learning:** [blood cell detection](projects/blood-cell-detection/README.md), then the [PyTorch plan](projects/pytorch-imaging/README.md).
-- **Embedded systems:** the [Arduino projects](projects/embedded-systems/README.md).
+- **Embedded systems:** the plans for the [tremor sensor](projects/tremor-measurement/README.md) and the [ECG front end](projects/ecg-front-end/README.md).
 - **Testing and validation:** the [evaluation plan](projects/blood-cell-detection/evaluation/README.md) for the blood cell detector, with a scoring script, and the [ECG test targets](projects/ecg-front-end/README.md#testing-and-results).
 
 ## Skills, and where I used them
@@ -30,8 +30,8 @@ I'm a third-year Electrical Engineering Co-op student at Dalhousie University in
 | Python, OpenCV | Blood cell detection |
 | Analog filter design, circuit design | Biosensing board |
 | MATLAB | Biosensing board, theoretical filter analysis |
-| C, C++, AVR Assembly | Arduino projects |
-| Sensors, multiplexers, keypads | Arduino projects |
+| C, C++, AVR Assembly | Earlier Arduino Nano work |
+| Gyroscopes, ultrasonic sensors, multiplexers, keypads | Earlier Arduino Nano work |
 | PyTorch | Learning now |
 
 ## How this repository is organized
