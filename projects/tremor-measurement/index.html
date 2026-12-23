@@ -3,20 +3,19 @@
 <head>
 <meta charset="utf-8">
 <title>Tremor measurement with a gyroscope | Yousuf El-Naggar</title>
-<meta name="description" content="Planned. Nothing has been built or measured yet. A small sensor worn on the wrist that measures how fast and how strongly a hand shakes.">
+<meta name="description" content="Planned. Nothing has been built or measured yet. A small sensor worn on the wrist that measures the frequency and strength of hand tremor.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Gabarito:wght@600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="../../assets/css/site.css">
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
-<header><a href="../../index.html">Yousuf El-Naggar</a><nav aria-label="Main"><a href="../../index.html#projects">Projects</a><a href="../../index.html#about">About</a><a href="../../index.html#contact">Contact</a></nav></header>
+<header><a href="../../index.html">Yousuf El-Naggar</a><nav aria-label="Main"><a href="../../index.html#about">About</a><a href="../../index.html#projects">Projects</a><a href="../../index.html#contact">Get in touch</a></nav></header>
 <main class="doc">
-<div class="cover" style="--cover:#cde3f3"><img src="../../assets/art/tremor.svg" width="720" height="520" alt=""></div>
 <article id="content">
 <h1 id="tremor-measurement-with-a-gyroscope">Tremor measurement with a gyroscope</h1>
-<p><strong>Planned. Nothing has been built or measured yet.</strong> A small sensor worn on the wrist that measures how fast and how strongly a hand shakes.</p>
-<div class="scroll"><table>
+<p><strong>Planned. Nothing has been built or measured yet.</strong> A small sensor worn on the wrist that measures the frequency and strength of hand tremor.</p>
+<div class="cover"><img src="../../assets/art/tremor.svg" width="720" height="420" alt=""></div><div class="scroll"><table>
 <thead>
 <tr>
 <th></th>
@@ -29,8 +28,8 @@
 <td>Planned</td>
 </tr>
 <tr>
-<td><strong>My part</strong></td>
-<td>Everything. It's a personal project</td>
+<td><strong>Role</strong></td>
+<td>All work (personal project)</td>
 </tr>
 <tr>
 <td><strong>Tools</strong></td>
@@ -42,31 +41,31 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="pictures">Pictures</h2>
+<h2 id="images">Images</h2>
 <p class="pics"><img src="images/picture-1.svg" width="32%" alt="Placeholder: the wrist sensor">
 <img src="images/picture-2.svg" width="32%" alt="Placeholder: the motor test rig">
 <img src="images/picture-3.svg" width="32%" alt="Placeholder: the frequency plot"></p>
-<h2 id="the-problem">The problem</h2>
-<p>Tremor is a rhythmic shaking that a person doesn't control. Two numbers describe it well: its frequency and its strength. Most tremors fall in a fairly narrow band. One <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3244020">review of tremor sensing</a> gives 3 to 6 Hz for tremor at rest and 4 to 12 Hz for tremor while holding a position.</p>
-<p>A wrist also moves for ordinary reasons, like reaching for a cup. The hard part is telling the shaking apart from everything else with a low-cost sensor.</p>
-<h3 id="goals">Goals</h3>
+<h2 id="problem">Problem</h2>
+<p>Tremor is an involuntary, rhythmic shaking. Two quantities describe it: frequency and strength. Most tremors fall in a fairly narrow band. One <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3244020">review of tremor sensing</a> gives 3 to 6 Hz for tremor at rest and 4 to 12 Hz for tremor while holding a position.</p>
+<p>The wrist also moves voluntarily, for example when reaching for a cup. The main challenge is separating tremor from this movement with a low-cost sensor.</p>
+<h3 id="objectives">Objectives</h3>
 <ul>
 <li>Measure the frequency and strength of a shaking motion.</li>
 <li>Separate it from slower, deliberate movement.</li>
-<li>Check the sensor against a motion I already know, so the error can be stated as a number.</li>
+<li>Validate the sensor against a known motion, so that the error can be quantified.</li>
 </ul>
-<h2 id="what-ill-do">What I'll do</h2>
+<h2 id="planned-approach">Planned approach</h2>
 <p><img alt="Planned measurement path: a motor rig moves at a known rate, a gyroscope measures turning speed, an Arduino Nano samples it at a steady rate, and Python finds the frequency." src="../../assets/diagrams/tremor-signal-path.svg" /></p>
 <ol>
-<li><strong>Calibrate.</strong> Measure what the gyroscope reads when it's still, and subtract that offset.</li>
+<li><strong>Calibrate.</strong> Measure the gyroscope output at rest, and subtract that offset.</li>
 <li><strong>Sample.</strong> Read the sensor at a fixed rate, well above twice the fastest tremor.</li>
 <li><strong>Filter.</strong> Keep the tremor band and reduce slower movement.</li>
 <li><strong>Find the peak.</strong> Convert the signal to a frequency spectrum. A tremor should appear as one clear peak, whose position gives the frequency and whose size gives the strength.</li>
 </ol>
-<h3 id="why-a-gyroscope">Why a gyroscope</h3>
-<p>An accelerometer also picks up gravity, so tilting the hand looks like movement. A gyroscope measures turning speed directly, which suits a wrist that shakes by rotating. Its angle estimate drifts over time, but this measurement doesn't need the angle.</p>
+<h3 id="sensor-choice">Sensor choice</h3>
+<p>An accelerometer also picks up gravity, so tilting the hand appears as movement. A gyroscope measures turning speed directly, which suits a wrist that shakes by rotating. Its angle estimate drifts over time, but this measurement does not need the angle.</p>
 <h3 id="safety">Safety</h3>
-<p>Every test uses a motor rig that moves at a known rate. Testing with volunteers would need research ethics approval first. This is a learning prototype. It isn't a medical device and can't diagnose anything.</p>
+<p>Every test uses a motor rig that moves at a known rate. Testing with volunteers would need research ethics approval first. This is a learning prototype. It is not a medical device and cannot diagnose anything.</p>
 <h2 id="testing-and-results">Testing and results</h2>
 <p>These are targets, set before the design. None has been measured yet.</p>
 <div class="scroll"><table>
@@ -74,7 +73,7 @@
 <tr>
 <th>Requirement</th>
 <th>Target</th>
-<th>How I'll test it</th>
+<th>How I will test it</th>
 <th>Result</th>
 </tr>
 </thead>
@@ -99,7 +98,7 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="whats-next">What's next</h2>
+<h2 id="next-steps">Next steps</h2>
 <ul>
 <li>Read the gyroscope and measure its offset and noise</li>
 <li>Build the motor rig and check its true speed</li>

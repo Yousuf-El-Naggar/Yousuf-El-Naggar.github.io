@@ -3,21 +3,20 @@
 <head>
 <meta charset="utf-8">
 <title>PyTorch blood cell detection | Yousuf El-Naggar</title>
-<meta name="description" content="Planned. Development hasn&#x27;t started, and there are no results yet.">
+<meta name="description" content="Planned. Development has not started, and there are no results yet.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Gabarito:wght@600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="../../assets/css/site.css">
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
-<header><a href="../../index.html">Yousuf El-Naggar</a><nav aria-label="Main"><a href="../../index.html#projects">Projects</a><a href="../../index.html#about">About</a><a href="../../index.html#contact">Contact</a></nav></header>
+<header><a href="../../index.html">Yousuf El-Naggar</a><nav aria-label="Main"><a href="../../index.html#about">About</a><a href="../../index.html#projects">Projects</a><a href="../../index.html#contact">Get in touch</a></nav></header>
 <main class="doc">
-<div class="cover" style="--cover:#e2d6f4"><img src="../../assets/art/network.svg" width="720" height="520" alt=""></div>
 <article id="content">
 <h1 id="pytorch-blood-cell-detection">PyTorch blood cell detection</h1>
-<p><strong>Planned. Development hasn't started, and there are no results yet.</strong></p>
-<p>A machine learning detector that extends my <a href="../blood-cell-detection/index.html">OpenCV blood cell program</a>. The aim is to find out whether a trained model detects cells more reliably, and whether it can help pick out unusual ones.</p>
-<div class="scroll"><table>
+<p><strong>Planned. Development has not started, and there are no results yet.</strong></p>
+<p>A machine learning detector that extends my <a href="../blood-cell-detection/index.html">OpenCV blood cell program</a>. The aim is to determine whether a trained model detects cells more reliably, and whether it can help pick out unusual ones.</p>
+<div class="cover"><img src="../../assets/art/network.svg" width="720" height="420" alt=""></div><div class="scroll"><table>
 <thead>
 <tr>
 <th></th>
@@ -30,8 +29,8 @@
 <td>Planned. Not started</td>
 </tr>
 <tr>
-<td><strong>My part</strong></td>
-<td>Everything. It's a personal project</td>
+<td><strong>Role</strong></td>
+<td>All work (personal project)</td>
 </tr>
 <tr>
 <td><strong>Tools</strong></td>
@@ -43,25 +42,25 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="pictures">Pictures</h2>
+<h2 id="images">Images</h2>
 <p class="pics"><img src="images/picture-1.svg" width="32%" alt="Placeholder: labelled training data">
 <img src="images/picture-2.svg" width="32%" alt="Placeholder: the model diagram">
 <img src="images/picture-3.svg" width="32%" alt="Placeholder: the comparison with OpenCV"></p>
-<h2 id="the-problem">The problem</h2>
-<p>On the same images, does a trained detector make fewer errors than my hand-written rules, and on which kinds of image does the difference show?</p>
-<h3 id="goals">Goals</h3>
+<h2 id="problem">Problem</h2>
+<p>On the same images, does a trained detector make fewer errors than hand-written rules, and on which kinds of image is the difference greatest?</p>
+<h3 id="objectives">Objectives</h3>
 <ul>
 <li>Train a detector for blood cells on public, labelled images.</li>
 <li>Compare it fairly with the OpenCV version.</li>
 <li>Study whether it can separate usual from unusual cells, if suitable labels exist.</li>
 </ul>
-<h2 id="what-ill-do">What I'll do</h2>
+<h2 id="planned-approach">Planned approach</h2>
 <p><img alt="Planned flow: labelled images, then training, then a tested detector, then a comparison with the OpenCV version. Every stage is marked as planned." src="../../assets/diagrams/pytorch-plan.svg" /></p>
 <ol>
-<li><strong>Start from a pretrained model.</strong> Labelled blood cell sets are small, so fine-tuning is more realistic than training from nothing. The <a href="https://docs.pytorch.org/tutorials/intermediate/torchvision_tutorial.html">torchvision detection tutorial</a> is my starting point.</li>
-<li><strong>Keep the first version simple.</strong> One model, one class ("cell") and the default settings, so there's a working result to improve.</li>
-<li><strong>Use augmentation that matches reality.</strong> Flips, rotations, and small brightness and colour changes, because smears have no "up" and staining varies.</li>
-<li><strong>Treat unusual cells as a separate step.</strong> It's a different problem with different labels, and it only makes sense once detection works.</li>
+<li><strong>Start from a pretrained model.</strong> Labelled blood cell sets are small, so fine-tuning is more realistic than training from scratch. The <a href="https://docs.pytorch.org/tutorials/intermediate/torchvision_tutorial.html">torchvision detection tutorial</a> is my starting point.</li>
+<li><strong>Keep the first version simple.</strong> One model, one class ("cell") and the default settings, so there is a working result to improve.</li>
+<li><strong>Use augmentation that matches reality.</strong> Flips, rotations, and small brightness and colour changes, because smears have no fixed orientation and staining varies.</li>
+<li><strong>Treat unusual cells as a separate step.</strong> It is a different problem with different labels, and it depends on a working detector.</li>
 </ol>
 <h3 id="model-architecture">Model architecture</h3>
 <blockquote>
@@ -90,7 +89,7 @@
 </tr>
 <tr>
 <td>Mean Average Precision</td>
-<td>Doesn't apply</td>
+<td>Not applicable</td>
 <td>Not built yet</td>
 </tr>
 <tr>
@@ -127,16 +126,16 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="whats-next">What's next</h2>
+<h2 id="next-steps">Next steps</h2>
 <ul>
 <li>Finish the PyTorch basics: tensors, datasets, training loops</li>
-<li>Evaluate the OpenCV version, so there's a baseline</li>
+<li>Evaluate the OpenCV version, so there is a baseline</li>
 <li>Choose a dataset, check its labels and licence, and fix the split</li>
 <li>Overfit a handful of images, to prove the training code works</li>
 <li>Train the first full model</li>
 <li>Compare both versions on the held-out images</li>
 <li>Study the failures and write up the results</li>
-<li>Look into unusual cells</li>
+<li>Investigate the classification of unusual cells</li>
 </ul>
 <h2 id="references">References</h2>
 <ul>

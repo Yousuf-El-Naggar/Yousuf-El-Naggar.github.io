@@ -5,32 +5,32 @@ A Python and OpenCV program that finds and counts blood cells in microscope imag
 | | |
 | --- | --- |
 | **Status** | Working |
-| **My part** | Everything. It's a personal project |
+| **Role** | All work (personal project) |
 | **Tools** | Python, OpenCV |
 | **Result** | Finds and counts cells. Accuracy not measured yet |
 
-## Pictures
+## Images
 
 <img src="images/picture-1.svg" width="32%" alt="Placeholder: a microscope image">
 <img src="images/picture-2.svg" width="32%" alt="Placeholder: the program's output">
 <img src="images/picture-3.svg" width="32%" alt="Placeholder: an unusual cell being flagged">
 
-## The problem
+## Problem
 
-Counting cells on a blood smear by eye is slow and repetitive, and two people can count the same image differently. The images are also harder than they look. Cells touch and overlap, staining and lighting vary between images, and cells at the edge are cut off. A useful program has to cope with all of that and still give a count that can be checked.
+Counting cells on a blood smear by eye is slow and repetitive, and two people can count the same image differently. The images also present practical difficulties. Cells touch and overlap, staining and lighting vary between images, and cells at the edge are cut off. A useful program must handle these conditions and still produce a count that can be verified.
 
-### Goals
+### Objectives
 
 - Detect individual blood cells in a microscope image.
 - Count them.
-- Point out cells that look different from the rest, so a person can check them.
+- Flag cells that differ in appearance from the rest for manual review.
 - Build a baseline that a machine learning model can later be compared against.
 
-## What I did
+## Approach
 
 ![Pipeline: a microscope image goes to OpenCV cell detection, then counting, then a check for unusual cells, then an alert. A PyTorch detector is a planned addition.](../../assets/diagrams/blood-cell-pipeline.svg)
 
-The program uses traditional computer vision, so its rules are written by hand and nothing is learned from data.
+The program uses traditional computer vision. Its rules are written by hand, and nothing is learned from data.
 
 1. **Load** a blood cell image from a public dataset.
 2. **Detect** the cells with OpenCV.
@@ -40,9 +40,9 @@ The program uses traditional computer vision, so its rules are written by hand a
 
 > **To be added:** the exact OpenCV operations in steps 2 and 4, their settings, and why I chose them over the alternatives.
 
-### Why start without machine learning
+### Rationale for a rule-based baseline
 
-A rule-based version needs no training data, runs on any computer, and can be inspected when it makes a mistake. It also gives a fair starting point. If a trained model can't beat it on the same images, the extra complexity isn't worth it.
+A rule-based version needs no training data, runs on any computer, and can be inspected when it makes a mistake. It also provides a fair baseline. If a trained model cannot outperform it on the same images, the added complexity is not justified.
 
 ### Dataset
 
@@ -50,7 +50,7 @@ A rule-based version needs no training data, runs on any computer, and can be in
 
 ## Testing and results
 
-I haven't measured accuracy yet, so I make no claim about it here. I've written an [evaluation plan](evaluation/README.md) covering which metrics fit this task, which don't, and how the OpenCV version will be compared with a PyTorch model.
+Accuracy has not been measured, and no claim about it is made here. I have written an [evaluation plan](evaluation/README.md) covering which metrics suit this task, which do not, and how the OpenCV version will be compared with a PyTorch model.
 
 | Measure | OpenCV version |
 | --- | --- |
@@ -60,20 +60,20 @@ I haven't measured accuracy yet, so I make no claim about it here. I've written 
 
 ### Unusual is not the same as abnormal
 
-The program compares image patterns. It can say that a cell's appearance is different from the others. It can't say why, and there are many harmless reasons: overlapping cells, uneven stain, poor focus, or a damaged smear.
+The program compares image patterns. It can say that a cell's appearance is different from the others. It cannot say why, and there are many harmless reasons: overlapping cells, uneven stain, poor focus, or a damaged smear.
 
 A medical finding needs much more: expert-labelled data, testing on images from different labs and patients, a defined intended use, and regulatory review where it applies. Health Canada's guidance treats software intended to analyse medical images for a medical purpose as a [medical device](https://www.canada.ca/en/health-canada/services/drugs-health-products/medical-devices/application-information/guidance-documents/software-medical-device-guidance-document.html).
 
-**This is a student project. It isn't a diagnostic tool and shouldn't be used to make health decisions.**
+**This is a student project. It is not a diagnostic tool and should not be used to make health decisions.**
 
-### Limits
+### Limitations
 
-- Accuracy hasn't been measured.
+- Accuracy has not been measured.
 - Hand-set rules may not carry over to images with a different stain, lighting or magnification.
 - Touching and overlapping cells are a known difficulty for this kind of method.
-- What counts as "unusual" hasn't been checked against expert labels.
+- What counts as "unusual" has not been checked against expert labels.
 
-## What's next
+## Next steps
 
 1. Document the current pipeline and its settings.
 2. Run the evaluation plan and publish the results, including failures.

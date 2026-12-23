@@ -3,20 +3,19 @@
 <head>
 <meta charset="utf-8">
 <title>Educational biosensing board: analog EEG filter | Yousuf El-Naggar</title>
-<meta name="description" content="An analog bandpass filter, designed to reduce out-of-band noise in EEG signals, for an educational biosensing board. Our team took third place at the SURGE Innovation Hackathon.">
+<meta name="description" content="An analog bandpass filter, designed to reduce out-of-band noise in EEG signals, for an educational biosensing board. The team placed third at the SURGE Innovation Hackathon.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Gabarito:wght@600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="../../assets/css/site.css">
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
-<header><a href="../../index.html">Yousuf El-Naggar</a><nav aria-label="Main"><a href="../../index.html#projects">Projects</a><a href="../../index.html#about">About</a><a href="../../index.html#contact">Contact</a></nav></header>
+<header><a href="../../index.html">Yousuf El-Naggar</a><nav aria-label="Main"><a href="../../index.html#about">About</a><a href="../../index.html#projects">Projects</a><a href="../../index.html#contact">Get in touch</a></nav></header>
 <main class="doc">
-<div class="cover" style="--cover:#fbe5a3"><img src="../../assets/art/filter.svg" width="720" height="520" alt=""><p class="note">Just a sketch, not our actual circuit</p></div>
 <article id="content">
 <h1 id="educational-biosensing-board-analog-eeg-filter">Educational biosensing board: analog EEG filter</h1>
-<p>An analog bandpass filter, designed to reduce out-of-band noise in EEG signals, for an educational biosensing board. Our team took <strong>third place at the SURGE Innovation Hackathon</strong>.</p>
-<div class="scroll"><table>
+<p>An analog bandpass filter, designed to reduce out-of-band noise in EEG signals, for an educational biosensing board. The team placed <strong>third at the SURGE Innovation Hackathon</strong>.</p>
+<div class="cover"><img src="../../assets/art/filter.svg" width="720" height="420" alt=""><p>Illustration only. This is not the team's circuit.</p></div><div class="scroll"><table>
 <thead>
 <tr>
 <th></th>
@@ -29,7 +28,7 @@
 <td>Designed and analysed in theory. Not tested in hardware</td>
 </tr>
 <tr>
-<td><strong>My part</strong></td>
+<td><strong>Role</strong></td>
 <td>The analog bandpass filter</td>
 </tr>
 <tr>
@@ -42,25 +41,25 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="pictures">Pictures</h2>
+<h2 id="images">Images</h2>
 <p class="pics"><img src="images/picture-1.svg" width="32%" alt="Placeholder: the circuit board">
 <img src="images/picture-2.svg" width="32%" alt="Placeholder: the filter schematic">
 <img src="images/picture-3.svg" width="32%" alt="Placeholder: our presentation to the judges"></p>
-<h2 id="the-problem">The problem</h2>
+<h2 id="problem">Problem</h2>
 <p>EEG electrodes on the scalp pick up signals <a href="https://www.medicine.mcgill.ca/physio/vlab/biomed_signals/eeg_n.htm">measured in microvolts</a>. Noise can easily be larger than the signal itself. Slow drift comes from the electrodes and from movement, and higher-frequency noise comes from muscles and nearby electronics.</p>
 <p>Much of that noise sits at frequencies outside the range of interest. A bandpass filter keeps the wanted range and reduces what lies above and below it. Doing this in analog hardware, before the signal is digitized, matters for two reasons:</p>
 <ul>
 <li>Large out-of-band noise uses up the converter's input range and leaves less resolution for the EEG.</li>
-<li>Noise above half the sampling rate folds back into the EEG band during sampling. Software can't remove it afterwards.</li>
+<li>Noise above half the sampling rate folds back into the EEG band during sampling. Software cannot remove it afterwards.</li>
 </ul>
-<h3 id="goals">Goals</h3>
+<h3 id="objectives">Objectives</h3>
 <ul>
 <li>Design an analog bandpass filter suited to EEG signals.</li>
 <li>Analyse its expected behaviour before building it.</li>
 <li>Fit it into a board concept that students could learn from.</li>
-<li>Explain the design clearly to a panel of judges.</li>
+<li>Present the design to a panel of judges.</li>
 </ul>
-<h2 id="what-i-did">What I did</h2>
+<h2 id="approach">Approach</h2>
 <p><img alt="Intended signal path: EEG electrodes, then the analog bandpass filter, which was my part, then an ESP or similar module, which we did not have for testing." src="../../assets/diagrams/surge-signal-path.svg" /></p>
 <p>A bandpass filter is described by a few quantities, and each one is a design decision:</p>
 <div class="scroll"><table>
@@ -90,7 +89,7 @@
 </tbody>
 </table></div>
 <p><img alt="Generic second-order bandpass response on a normalized frequency axis, showing the passband and the falling response on both sides." src="../../assets/diagrams/bandpass-response.svg" /></p>
-<p><em>This plot shows a generic second-order bandpass response, calculated for illustration. It isn't my design's response.</em></p>
+<p><em>This plot shows a generic second-order bandpass response, calculated for illustration. It is not my design's response.</em></p>
 <blockquote>
 <p><strong>To be added:</strong> the filter topology, cutoff frequencies, order, gain, component values, and the reason for each choice.</p>
 </blockquote>
@@ -130,19 +129,19 @@
 </tr>
 </tbody>
 </table></div>
-<p>We didn't have an ESP or similar module during the event, so we couldn't test the complete system. The results here are theoretical.</p>
-<h3 id="what-i-learned">What I learned</h3>
+<p>We did not have an ESP or similar module during the event, so we could not test the complete system. The results here are theoretical.</p>
+<h3 id="lessons-learned">Lessons learned</h3>
 <blockquote>
-<p><strong>To be added:</strong> two or three sentences in my own words on the hardest design decision, and on working with the team under time pressure.</p>
+<p><strong>To be added:</strong> two or three sentences on the hardest design decision, and on working with the team under time pressure.</p>
 </blockquote>
-<h2 id="whats-next">What's next</h2>
-<p>This is how I would test the filter:</p>
+<h2 id="next-steps">Next steps</h2>
+<p>Proposed test procedure for the filter:</p>
 <ol>
 <li><strong>Bench response.</strong> Feed in a sine wave from a signal generator, step through the frequencies, and measure input and output on an oscilloscope. Compare the measured gain with the MATLAB curve.</li>
 <li><strong>Tolerance check.</strong> Measure the real component values and see whether they explain any difference.</li>
 <li><strong>Noise floor.</strong> Short the input and measure the output noise. It has to be small compared with an EEG signal at that point in the circuit.</li>
 <li><strong>Simulated EEG.</strong> Play a recorded, public EEG signal through a voltage divider with noise added, and compare the output with the original.</li>
-<li><strong>People come last.</strong> Connecting electrodes to a person needs battery power, proper isolation, current limiting and supervision.</li>
+<li><strong>Human testing last.</strong> Connecting electrodes to a person needs battery power, proper isolation, current limiting and supervision.</li>
 </ol>
 <h2 id="references">References</h2>
 <ul>

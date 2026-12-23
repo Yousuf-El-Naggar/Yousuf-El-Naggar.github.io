@@ -2,92 +2,82 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Yousuf El-Naggar | Engineering portfolio</title>
-<meta name="description" content="Yousuf El-Naggar, Electrical Engineering Co-op student at Dalhousie University. Projects in biomedical imaging, analog electronics and embedded systems.">
+<title>Yousuf El-Naggar | Electrical Engineering portfolio</title>
+<meta name="description" content="Yousuf El-Naggar, third-year Electrical Engineering student at Dalhousie University. Projects in biomedical imaging, analog electronics and embedded systems.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Figtree:wght@400;600&family=Gabarito:wght@600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="assets/css/site.css">
 </head>
 <body>
 <a class="skip" href="#projects">Skip to projects</a>
-<div class="hero">
-  <picture><source media="(max-width:760px)" srcset="assets/art/hero-tall.svg"><img src="assets/art/hero.svg" width="1600" height="900" alt=""></picture>
-  <header><a href="index.html">Yousuf El-Naggar</a><nav aria-label="Main"><a href="#projects">Projects</a><a href="#about">About</a><a href="#contact">Contact</a></nav></header>
-  <div class="hello">
-    <h1>Hi, I'm Yousuf.</h1>
-    <p>I'm an electrical engineering student in Halifax, building circuits and software for medicine.</p>
-    <p class="note">Looking for a Summer 2027 co-op!</p>
-    <a class="btn" href="#projects">See my projects</a>
-  </div>
-</div>
+<header><a href="index.html">Yousuf El-Naggar</a><nav aria-label="Main"><a href="#about">About</a><a href="#projects">Projects</a><a href="#contact">Get in touch</a></nav></header>
 <main>
+<section class="intro" id="about">
+  <h1>Yousuf El-Naggar</h1>
+  <p class="role">Third-year Electrical Engineering student at Dalhousie University</p>
+  <p>I design circuits and write software for biomedical applications, with a focus on medical imaging, biosignals and instrumentation. I am seeking a co-op position for Summer 2027 and plan to pursue a Master's in Biomedical Engineering.</p>
+  <div class="acts">
+    <a class="btn" href="mailto:youelnaggar@gmail.com?subject=Resume%20request">Request my resume</a>
+    <a class="btn alt" href="#projects">View projects</a>
+  </div>
+</section>
+<picture class="trace"><source media="(max-width:760px)" srcset="assets/art/hero-tall.svg"><img src="assets/art/hero.svg" width="1600" height="170" alt=""></picture>
+<section class="skills">
+  <h2>Technical skills</h2>
+  <dl>
+    <div><dt>Programming</dt><dd>Python, C, C++, AVR Assembly, MATLAB</dd></div>
+    <div><dt>Electronics</dt><dd>Analog filter and circuit design, sensors, Arduino</dd></div>
+    <div><dt>Imaging</dt><dd>OpenCV. Currently learning PyTorch</dd></div>
+  </dl>
+</section>
 <section class="projects" id="projects">
-  <h2>My projects</h2>
-  <div class="grid">
+  <h2>Projects</h2>
+  <div class="grid two">
     <a class="card" href="projects/blood-cell-detection/index.html">
-      <img src="assets/art/cells.svg" width="720" height="520" alt="Drawing of blood cells, two of them circled">
-      <h3>Blood cell detector</h3>
-      <p>Finds and counts blood cells in microscope images, and points out any that look unusual.</p>
+      <img src="assets/art/cells.svg" width="720" height="420" alt="Illustration of blood cells, each marked with a box">
+      <h3>Blood cell detection</h3>
+      <p>A program that detects and counts blood cells in microscope images and flags those with an unusual appearance.</p>
       <span>Python, OpenCV</span>
     </a>
     <a class="card" href="projects/surge-biosensing-board/index.html">
-      <img src="assets/art/filter.svg" width="720" height="520" alt="Sketch of an op-amp filter smoothing a noisy signal">
+      <img src="assets/art/filter.svg" width="720" height="420" alt="Illustration of an op-amp filter smoothing a noisy signal">
       <h3>EEG filter board</h3>
-      <p>An analog filter for tiny brain signals. Our team took third place at the SURGE Innovation Hackathon.</p>
-      <span>Circuit design, MATLAB</span>
+      <p>An analog bandpass filter for EEG signals, analysed in theory. Third place, SURGE Innovation Hackathon.</p>
+      <span>Analog design, MATLAB</span>
     </a>
+  </div>
+  <h2 class="sub">Planned projects</h2>
+  <div class="grid">
     <a class="card" href="projects/tremor-measurement/index.html">
-      <img src="assets/art/tremor.svg" width="720" height="520" alt="Drawing of a shaking hand wearing a wrist sensor, with a graph showing one clear peak">
+      <img src="assets/art/tremor.svg" width="720" height="420" alt="Illustration of a shaking motion over time and its frequency spectrum with one clear peak">
       <h3>Tremor measurement</h3>
-      <p>Planned. A small gyroscope worn on the wrist that measures how fast and how strongly a hand shakes.</p>
+      <p>A wrist-worn gyroscope that measures the frequency and strength of hand tremor.</p>
       <span>Arduino, sensors, Python</span>
     </a>
     <a class="card" href="projects/ecg-front-end/index.html">
-      <img src="assets/art/ecg.svg" width="720" height="520" alt="Drawing of a heart connected to a chip, with heartbeats coming out">
+      <img src="assets/art/ecg.svg" width="720" height="420" alt="Illustration of a heart signal with each beat marked">
       <h3>ECG front end</h3>
-      <p>Planned. A circuit that picks up tiny heart signals, with a small chip that finds each heartbeat on its own.</p>
-      <span>Analog design, PCB, C++</span>
+      <p>An amplifier and filter circuit for heart signals, with heartbeat detection on a microcontroller.</p>
+      <span>Analog design, PCB layout, C++</span>
     </a>
     <a class="card" href="projects/pytorch-imaging/index.html">
-      <img src="assets/art/network.svg" width="720" height="520" alt="Drawing of a small neural network looking at a blood cell">
+      <img src="assets/art/network.svg" width="720" height="420" alt="Illustration of a neural network with a blood cell image as its input">
       <h3>Machine learning for blood cells</h3>
-      <p>Planned. A trained model to test against my first blood cell detector.</p>
-      <span>PyTorch, learning now</span>
+      <p>A trained detector to be compared with the OpenCV program on the same images.</p>
+      <span>PyTorch</span>
     </a>
-    <div class="card">
-      <img src="assets/art/next.svg" width="720" height="520" alt="Drawing of an empty page and a pencil">
-      <h3>The next one</h3>
-      <p>This space is saved for whatever I build next.</p>
-      <span>To be decided</span>
-    </div>
   </div>
 </section>
-
-<section class="about" id="about">
-  <div>
-    <h2>A bit about me</h2>
-    <p>I'm in my third year of the Electrical Engineering Co-op program at Dalhousie. I'm most interested in the places where electronics meets the body: medical imaging, biosignals, neural engineering and medical robotics.</p>
-    <p>After my degree, I'd like to do a Master's in Biomedical Engineering. Until then, I want to learn from people who build and test real devices.</p>
-  </div>
-  <div class="side">
-    <h3>What I work with</h3>
-    <ul>
-      <li>Python and OpenCV</li>
-      <li>MATLAB</li>
-      <li>C, C++ and AVR Assembly</li>
-      <li>Analog filters and circuit design</li>
-      <li>Arduino, sensors and wiring</li>
-      <li>PyTorch, which I'm learning now</li>
-    </ul>
-  </div>
-</section>
-
 <section class="contact" id="contact">
-  <h2>Let's talk</h2>
-  <p>If you're hiring for Summer 2027, or just want to ask about a project, email me at <a href="mailto:youelnaggar@gmail.com">youelnaggar@gmail.com</a>.</p>
-  <div class="acts"><a class="btn" href="https://www.linkedin.com/in/yousuf-el-naggar/">LinkedIn</a><a class="btn" href="https://github.com/Yousuf-El-Naggar">GitHub</a></div>
+  <h2>Get in touch</h2>
+  <p>I welcome enquiries about Summer 2027 co-op positions and about any of the projects above.</p>
+  <dl>
+    <div><dt>Email</dt><dd><a href="mailto:youelnaggar@gmail.com">youelnaggar@gmail.com</a></dd></div>
+    <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/yousuf-el-naggar/">yousuf-el-naggar</a></dd></div>
+    <div><dt>GitHub</dt><dd><a href="https://github.com/Yousuf-El-Naggar">Yousuf-El-Naggar</a></dd></div>
+  </dl>
 </section>
 </main>
-<footer><span>Yousuf El-Naggar, Halifax, Nova Scotia</span><a href="https://github.com/Yousuf-El-Naggar/Yousuf-El-Naggar.github.io">The code behind this site</a></footer>
+<footer><span>Halifax, Nova Scotia</span><a href="https://github.com/Yousuf-El-Naggar/Yousuf-El-Naggar.github.io">Site source on GitHub</a></footer>
 </body>
 </html>

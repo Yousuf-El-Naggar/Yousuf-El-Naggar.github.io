@@ -14,13 +14,13 @@ REPO = "https://github.com/Yousuf-El-Naggar/Yousuf-El-Naggar.github.io/blob/main
 PAGES = [p for p in ROOT.glob("projects/**/README.md")
          if "_template" not in p.parts and p.parent.name not in ("images", "analysis")]
 
-# Drawing and background colour at the top of each page
+# Illustration at the top of each page
 COVERS = {
-    "projects/blood-cell-detection": ("cells", "#f8d3d6"),
-    "projects/surge-biosensing-board": ("filter", "#fbe5a3"),
-    "projects/tremor-measurement": ("tremor", "#cde3f3"),
-    "projects/ecg-front-end": ("ecg", "#ffd8bd"),
-    "projects/pytorch-imaging": ("network", "#e2d6f4"),
+    "projects/blood-cell-detection": "cells",
+    "projects/surge-biosensing-board": "filter",
+    "projects/tremor-measurement": "tremor",
+    "projects/ecg-front-end": "ecg",
+    "projects/pytorch-imaging": "network",
 }
 
 TEMPLATE = """<!DOCTYPE html>
@@ -30,14 +30,13 @@ TEMPLATE = """<!DOCTYPE html>
 <title>{title} | Yousuf El-Naggar</title>
 <meta name="description" content="{summary}">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Gabarito:wght@600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="{root}assets/css/site.css">
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
-<header><a href="{root}index.html">Yousuf El-Naggar</a><nav aria-label="Main"><a href="{root}index.html#projects">Projects</a><a href="{root}index.html#about">About</a><a href="{root}index.html#contact">Contact</a></nav></header>
+<header><a href="{root}index.html">Yousuf El-Naggar</a><nav aria-label="Main"><a href="{root}index.html#about">About</a><a href="{root}index.html#projects">Projects</a><a href="{root}index.html#contact">Get in touch</a></nav></header>
 <main class="doc">
-{cover}
 <article id="content">
 {body}
 </article>
@@ -69,14 +68,14 @@ def build(path):
     body = body.replace('<p><img src="images/', '<p class="pics"><img src="images/')
     body = body.replace("<table>", '<div class="scroll"><table>').replace("</table>", "</table></div>")
     root = "../" * len(Path(folder).parts)
-    cover = ""
     if folder in COVERS:
-        art, colour = COVERS[folder]
-        note = '<p class="note">Just a sketch, not our actual circuit</p>' if art == "filter" else ""
-        cover = f'<div class="cover" style="--cover:{colour}"><img src="{root}assets/art/{art}.svg" width="720" height="520" alt="">{note}</div>'
+        art = COVERS[folder]
+        note = "<p>Illustration only. This is not the team's circuit.</p>" if art == "filter" else ""
+        cover = f'<div class="cover"><img src="{root}assets/art/{art}.svg" width="720" height="420" alt="">{note}</div>'
+        body = body.replace('<div class="scroll">', cover + '<div class="scroll">', 1)
     summary = re.search(r"<h1.*?</h1>\s*<p>(.*?)</p>", body, re.S)[1]
     page = TEMPLATE.format(
-        title=md.toc_tokens[0]["name"], cover=cover, body=body,
+        title=md.toc_tokens[0]["name"], body=body,
         summary=html.escape(re.sub(r"<.*?>", "", summary), quote=True).replace("&amp;", "&"),
         root=root, source=f"{REPO}{folder}/README.md")
     (path.parent / "index.html").write_text(page, encoding="utf-8")

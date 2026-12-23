@@ -3,20 +3,19 @@
 <head>
 <meta charset="utf-8">
 <title>ECG front end with on‑chip heartbeat detection | Yousuf El-Naggar</title>
-<meta name="description" content="Planned. Nothing has been built or measured yet. A circuit that amplifies and cleans up a heart signal, and an Arduino Nano that finds each heartbeat by itself, without a computer.">
+<meta name="description" content="Planned. Nothing has been built or measured yet. A circuit that amplifies and filters a heart signal, and an Arduino Nano that detects each heartbeat without a computer.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Gabarito:wght@600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="../../assets/css/site.css">
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
-<header><a href="../../index.html">Yousuf El-Naggar</a><nav aria-label="Main"><a href="../../index.html#projects">Projects</a><a href="../../index.html#about">About</a><a href="../../index.html#contact">Contact</a></nav></header>
+<header><a href="../../index.html">Yousuf El-Naggar</a><nav aria-label="Main"><a href="../../index.html#about">About</a><a href="../../index.html#projects">Projects</a><a href="../../index.html#contact">Get in touch</a></nav></header>
 <main class="doc">
-<div class="cover" style="--cover:#ffd8bd"><img src="../../assets/art/ecg.svg" width="720" height="520" alt=""></div>
 <article id="content">
 <h1 id="ecg-front-end-with-onchip-heartbeat-detection">ECG front end with on‑chip heartbeat detection</h1>
-<p><strong>Planned. Nothing has been built or measured yet.</strong> A circuit that amplifies and cleans up a heart signal, and an Arduino Nano that finds each heartbeat by itself, without a computer.</p>
-<div class="scroll"><table>
+<p><strong>Planned. Nothing has been built or measured yet.</strong> A circuit that amplifies and filters a heart signal, and an Arduino Nano that detects each heartbeat without a computer.</p>
+<div class="cover"><img src="../../assets/art/ecg.svg" width="720" height="420" alt=""></div><div class="scroll"><table>
 <thead>
 <tr>
 <th></th>
@@ -29,8 +28,8 @@
 <td>Planned for winter break</td>
 </tr>
 <tr>
-<td><strong>My part</strong></td>
-<td>Everything. It's a personal project</td>
+<td><strong>Role</strong></td>
+<td>All work (personal project)</td>
 </tr>
 <tr>
 <td><strong>Tools</strong></td>
@@ -42,28 +41,28 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="pictures">Pictures</h2>
+<h2 id="images">Images</h2>
 <p class="pics"><img src="images/picture-1.svg" width="32%" alt="Placeholder: the circuit schematic">
 <img src="images/picture-2.svg" width="32%" alt="Placeholder: the breadboard build">
 <img src="images/picture-3.svg" width="32%" alt="Placeholder: heartbeats on the oscilloscope"></p>
-<h2 id="the-problem">The problem</h2>
-<p>An ECG signal is only about 1 mV. Interference from 60 Hz mains wiring can be much larger, and the electrodes add a slow offset of their own. The circuit has to bring out the small signal and hold back the rest. Then the software has to find every heartbeat on a chip with little memory and no floating-point hardware.</p>
-<h3 id="goals">Goals</h3>
+<h2 id="problem">Problem</h2>
+<p>An ECG signal is only about 1 mV. Interference from 60 Hz mains wiring can be much larger, and the electrodes add a slow offset of their own. The circuit must amplify the small signal and reject the interference. The software must then detect each heartbeat on a chip with little memory and no floating-point hardware.</p>
+<h3 id="objectives">Objectives</h3>
 <ul>
 <li>Design an amplifier and filters for a 1 mV signal.</li>
 <li>Detect heartbeats on the Arduino Nano in real time.</li>
 <li>Set targets first, then test against each one.</li>
 <li>Lay out a circuit board once the breadboard version works.</li>
 </ul>
-<h2 id="what-ill-do">What I'll do</h2>
+<h2 id="planned-approach">Planned approach</h2>
 <p><img alt="Planned signal path: a test signal of about 1 mV, an amplifier that rejects 60 Hz pickup, filters that keep 0.5 to 40 Hz, and an Arduino Nano that finds each heartbeat." src="../../assets/diagrams/ecg-signal-path.svg" /></p>
 <ol>
-<li><strong>Amplify.</strong> An instrumentation amplifier boosts the difference between its two inputs and rejects what they share, which is where most 60 Hz pickup appears.</li>
+<li><strong>Amplify.</strong> An instrumentation amplifier amplifies the difference between its two inputs and rejects what they share, which is where most 60 Hz pickup appears.</li>
 <li><strong>Filter.</strong> Analog filters keep roughly 0.5 to 40 Hz. That removes slow drift below and noise above.</li>
 <li><strong>Sample.</strong> The Nano reads the signal at a steady rate. Uneven timing would distort the beat intervals.</li>
-<li><strong>Detect.</strong> The program looks for the sharp spike in each heartbeat, using whole-number arithmetic to stay fast.</li>
+<li><strong>Detect.</strong> The program identifies the sharp peak in each heartbeat, using integer arithmetic for speed.</li>
 </ol>
-<p>I'll simulate the circuit in LTspice before building it, so I have a prediction to compare with each measurement.</p>
+<p>I will simulate the circuit in LTspice before building it, so I have a prediction to compare with each measurement.</p>
 <h3 id="safety">Safety</h3>
 <p>Every test uses simulated or recorded signals, so nobody needs to be connected to the circuit. This is a learning prototype and not a medical device.</p>
 <h2 id="testing-and-results">Testing and results</h2>
@@ -73,7 +72,7 @@
 <tr>
 <th>Requirement</th>
 <th>Target</th>
-<th>How I'll test it</th>
+<th>How I will test it</th>
 <th>Result</th>
 </tr>
 </thead>
@@ -117,7 +116,7 @@
 </tbody>
 </table></div>
 <p>Sensitivity is the share of real heartbeats that are found. Positive predictivity is the share of detections that are real heartbeats. The recordings will come from the <a href="https://physionet.org/content/mitdb/1.0.0/">MIT-BIH Arrhythmia Database</a>, where the beats are already labelled.</p>
-<h2 id="whats-next">What's next</h2>
+<h2 id="next-steps">Next steps</h2>
 <ul>
 <li>Gather the parts and simulate the circuit</li>
 <li>Build it on a breadboard and record the analog tests</li>

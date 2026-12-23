@@ -3,26 +3,25 @@
 <head>
 <meta charset="utf-8">
 <title>Evaluation plan: blood cell detection | Yousuf El-Naggar</title>
-<meta name="description" content="This plan sets out how I&#x27;ll measure the OpenCV program, and later compare it with a PyTorch model. No results exist yet.">
+<meta name="description" content="This plan sets out how I will measure the OpenCV program, and later compare it with a PyTorch model. No results exist yet.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Gabarito:wght@600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="../../../assets/css/site.css">
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
-<header><a href="../../../index.html">Yousuf El-Naggar</a><nav aria-label="Main"><a href="../../../index.html#projects">Projects</a><a href="../../../index.html#about">About</a><a href="../../../index.html#contact">Contact</a></nav></header>
+<header><a href="../../../index.html">Yousuf El-Naggar</a><nav aria-label="Main"><a href="../../../index.html#about">About</a><a href="../../../index.html#projects">Projects</a><a href="../../../index.html#contact">Get in touch</a></nav></header>
 <main class="doc">
-
 <article id="content">
 <h1 id="evaluation-plan-blood-cell-detection">Evaluation plan: blood cell detection</h1>
-<p>This plan sets out how I'll measure the OpenCV program, and later compare it with a PyTorch model. No results exist yet.</p>
+<p>This plan sets out how I will measure the OpenCV program, and later compare it with a PyTorch model. No results exist yet.</p>
 <p><img alt="Evaluation flow: labelled images are split into tuning and held-out sets. Both detectors run on the same held-out images, detections are matched to labels, and metrics are calculated." src="../../../assets/diagrams/evaluation-flow.svg" /></p>
 <h2 id="three-separate-questions">Three separate questions</h2>
 <div class="scroll"><table>
 <thead>
 <tr>
 <th>Question</th>
-<th>How it's measured</th>
+<th>How it is measured</th>
 </tr>
 </thead>
 <tbody>
@@ -40,7 +39,7 @@
 </tr>
 </tbody>
 </table></div>
-<p>They need separate answers because one can hide another. A program that misses ten cells and invents ten others gets a perfect count.</p>
+<p>They need separate answers because one can hide another. A program that misses ten cells and falsely detects ten others still reports a perfect count.</p>
 <h2 id="which-metrics-apply">Which metrics apply</h2>
 <div class="scroll"><table>
 <thead>
@@ -64,12 +63,12 @@
 <tr>
 <td>Counting error</td>
 <td>Yes, main result</td>
-<td>Counting is what the program is for</td>
+<td>Counting is the program's purpose</td>
 </tr>
 <tr>
 <td>False positives per image</td>
 <td>Yes</td>
-<td>More useful than a false-positive rate, because "background correctly ignored" can't be counted in detection</td>
+<td>More useful than a false-positive rate, because "background correctly ignored" cannot be counted in detection</td>
 </tr>
 <tr>
 <td>False-negative rate</td>
@@ -84,18 +83,18 @@
 <tr>
 <td>Mean Average Precision (mAP)</td>
 <td>PyTorch model only</td>
-<td>It needs a confidence score for each detection, which rule-based methods usually don't give</td>
+<td>It needs a confidence score for each detection, which rule-based methods usually do not give</td>
 </tr>
 </tbody>
 </table></div>
 <h2 id="method-for-the-opencv-version">Method for the OpenCV version</h2>
 <ol>
 <li><strong>Choose labelled images.</strong> They need a box around every cell. Record the source, licence and image count.</li>
-<li><strong>Check the labels.</strong> Public labels can have gaps. A <a href="https://arxiv.org/html/2407.13214v1">2024 study</a> of the widely used BCCD dataset reports that many red blood cells are unlabelled. A correct detection of an unlabelled cell would then be scored as an error, so I'll review and correct the test labels before scoring.</li>
+<li><strong>Check the labels.</strong> Public labels can have gaps. A <a href="https://arxiv.org/html/2407.13214v1">2024 study</a> of the widely used BCCD dataset reports that many red blood cells are unlabelled. A correct detection of an unlabelled cell would then be scored as an error, so I will review and correct the test labels before scoring.</li>
 <li><strong>Split the images.</strong> Use one set for adjusting settings and keep the other untouched. If images come from the same patient or slide, keep them in the same set.</li>
 <li><strong>Freeze the program.</strong> Record the commit and settings, then run it once on the held-out set.</li>
 <li><strong>Match detections to labels</strong> one to one at an IoU of 0.5 or more. Leftover detections are false positives and leftover labels are missed cells.</li>
-<li><strong>Report uncertainty.</strong> Resample the images to get a 95% interval for each metric. Cells in one image aren't independent, so resample whole images and not cells.</li>
+<li><strong>Report uncertainty.</strong> Resample the images to get a 95% interval for each metric. Cells in one image are not independent, so resample whole images and not cells.</li>
 <li><strong>Study the failures.</strong> Group errors by cause: touching cells, edge cells, stain, focus.</li>
 </ol>
 <h2 id="comparing-opencv-with-pytorch">Comparing OpenCV with PyTorch</h2>
