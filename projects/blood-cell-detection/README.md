@@ -12,7 +12,7 @@ A Python and OpenCV program that finds and counts white blood cells, red blood c
 ## Images
 
 <img src="images/picture-1.svg" width="32%" alt="Placeholder: a microscope image">
-<img src="images/program-output.png" width="32%" alt="Program output for one image, with the counts: 1 white blood cell, 32 red blood cells and 1 platelet">
+<img src="images/program-output.png" width="32%" alt="Real labels beside the program output for one image. The labels show 1 white blood cell and 9 red blood cells. The program found 1 white blood cell, 10 red blood cells and 1 platelet">
 
 ## Problem
 
@@ -59,7 +59,7 @@ Accuracy has not been measured, and no claim about it is made here. I have writt
 
 - Accuracy has not been measured.
 - Hand-set rules may not carry over to images with a different stain, lighting or magnification.
-- Touching and overlapping cells are a known difficulty for this kind of method. In the [example output](images/program-output.png), some overlapping cells share one box, and some cells at the edges are not counted.
+- Touching and overlapping cells are a known difficulty for this kind of method. In the [example output](images/program-output.png), two overlapping cells share one box, and a platelet is reported where there is none.
 
 ## Next steps
 
@@ -69,4 +69,5 @@ Accuracy has not been measured, and no claim about it is made here. I have writt
 
 ## References
 
+- Example image: [TXL-PBC dataset](https://github.com/lugan113/TXL-PBC_Dataset) (MIT licence)
 - OpenCV, [Image segmentation with the watershed algorithm](https://docs.opencv.org/3.4/d3/db4/tutorial_py_watershed.html), one common method for separating touching objects

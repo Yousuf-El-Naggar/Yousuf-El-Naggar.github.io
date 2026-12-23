@@ -43,7 +43,7 @@
 </table></div>
 <h2 id="images">Images</h2>
 <p class="pics"><img src="images/picture-1.svg" width="32%" alt="Placeholder: a microscope image">
-<img src="images/program-output.png" width="32%" alt="Program output for one image, with the counts: 1 white blood cell, 32 red blood cells and 1 platelet"></p>
+<img src="images/program-output.png" width="32%" alt="Real labels beside the program output for one image. The labels show 1 white blood cell and 9 red blood cells. The program found 1 white blood cell, 10 red blood cells and 1 platelet"></p>
 <h2 id="problem">Problem</h2>
 <p>Counting cells on a blood smear by eye is slow and repetitive, and two people can count the same image differently. The images also present practical difficulties. Cells touch and overlap, staining and lighting vary between images, and cells at the edge are cut off. A useful program must handle these conditions and still produce a count that can be verified.</p>
 <h3 id="objectives">Objectives</h3>
@@ -94,7 +94,7 @@
 <ul>
 <li>Accuracy has not been measured.</li>
 <li>Hand-set rules may not carry over to images with a different stain, lighting or magnification.</li>
-<li>Touching and overlapping cells are a known difficulty for this kind of method. In the <a href="https://github.com/Yousuf-El-Naggar/Yousuf-El-Naggar.github.io/blob/main/projects/blood-cell-detection/images/program-output.png">example output</a>, some overlapping cells share one box, and some cells at the edges are not counted.</li>
+<li>Touching and overlapping cells are a known difficulty for this kind of method. In the <a href="https://github.com/Yousuf-El-Naggar/Yousuf-El-Naggar.github.io/blob/main/projects/blood-cell-detection/images/program-output.png">example output</a>, two overlapping cells share one box, and a platelet is reported where there is none.</li>
 </ul>
 <h2 id="next-steps">Next steps</h2>
 <ol>
@@ -104,6 +104,7 @@
 </ol>
 <h2 id="references">References</h2>
 <ul>
+<li>Example image: <a href="https://github.com/lugan113/TXL-PBC_Dataset">TXL-PBC dataset</a> (MIT licence)</li>
 <li>OpenCV, <a href="https://docs.opencv.org/3.4/d3/db4/tutorial_py_watershed.html">Image segmentation with the watershed algorithm</a>, one common method for separating touching objects</li>
 </ul>
 </article>
