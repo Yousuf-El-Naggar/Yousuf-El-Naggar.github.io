@@ -54,5 +54,6 @@ python tools/build.py
 
 ## Contact
 
+- Resume: [PDF](assets/Yousuf-El-Naggar-Resume.pdf)
 - Email: [youelnaggar@gmail.com](mailto:youelnaggar@gmail.com)
 - LinkedIn: [yousuf-el-naggar](https://www.linkedin.com/in/yousuf-el-naggar/)
