@@ -44,10 +44,12 @@ On the same images, does a trained detector make fewer errors than hand-written 
 
 The metrics, matching rule and comparison method are fixed in advance in the [evaluation plan](../blood-cell-detection/evaluation/README.md). This model will also report mean Average Precision, because it gives a confidence score for each detection.
 
+The OpenCV scores are for white cells, red cells and platelets, in that order, on 400 held-out images.
+
 | Measure | OpenCV | PyTorch |
 | --- | --- | --- |
-| F1 score | Not measured yet | Not built yet |
-| Mean absolute counting error | Not measured yet | Not built yet |
+| F1 score | 0.96, 0.78, 0.69 | Not built yet |
+| Mean absolute counting error (cells per image) | 0.06, 1.69, 0.36 | Not built yet |
 | Mean Average Precision | Not applicable | Not built yet |
 | Time per image | Not measured yet | Not built yet |
 

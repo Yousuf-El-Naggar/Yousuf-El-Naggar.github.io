@@ -25,7 +25,7 @@ COVERS = {
 
 CAPTIONS = {
     "projects/blood-cell-detection": '<p>Part of the program\'s output for one image. '
-                                     '<a href="images/program-output.png">View the full image</a></p>',
+                                     'The full image is in <a href="#7-the-final-pipeline">step 7</a>.</p>',
     "projects/surge-biosensing-board": "<p>Illustration only. This is not the team's circuit.</p>",
 }
 

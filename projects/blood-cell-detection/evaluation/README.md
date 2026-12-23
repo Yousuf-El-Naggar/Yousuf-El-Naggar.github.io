@@ -1,6 +1,6 @@
 # Evaluation plan: blood cell detection
 
-This plan sets out how I will measure the OpenCV program, and later compare it with a PyTorch model. No results exist yet.
+This plan sets out how I will measure the OpenCV program, and later compare it with a PyTorch model. The first OpenCV results are in [step 8 of the project page](../README.md#8-measuring-accuracy). Checking the labels, uncertainty intervals and timing are still to do.
 
 ![Evaluation flow: labelled images are split into tuning and held-out sets. Both detectors run on the same held-out images, detections are matched to labels, and metrics are calculated.](../../../assets/diagrams/evaluation-flow.svg)
 
@@ -43,12 +43,14 @@ They need separate answers because one can hide another. A program that misses t
 - Compare image by image, and give an interval for the difference.
 - Record time per image on the same computer, since speed is part of the trade-off.
 
+The OpenCV scores are for white cells, red cells and platelets, in that order, on 400 held-out PBC images from TXL-PBC.
+
 | Measure | OpenCV | PyTorch |
 | --- | --- | --- |
-| Precision | Not measured yet | Not built yet |
-| Recall | Not measured yet | Not built yet |
-| F1 score | Not measured yet | Not built yet |
-| Mean absolute counting error | Not measured yet | Not built yet |
+| Precision | 0.94, 0.76, 0.68 | Not built yet |
+| Recall | 0.97, 0.79, 0.69 | Not built yet |
+| F1 score | 0.96, 0.78, 0.69 | Not built yet |
+| Mean absolute counting error (cells per image) | 0.06, 1.69, 0.36 | Not built yet |
 | False positives per image | Not measured yet | Not built yet |
 | Time per image | Not measured yet | Not built yet |
 

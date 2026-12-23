@@ -15,7 +15,7 @@
 <article id="content">
 <h1 id="blood-cell-detection-and-analysis">Blood cell detection and analysis</h1>
 <p>A Python and OpenCV program that finds and counts white blood cells, red blood cells and platelets in microscope images.</p>
-<div class="cover"><img src="../../assets/art/cells.png" width="720" height="420" alt=""><p>Part of the program's output for one image. <a href="images/program-output.png">View the full image</a></p></div><div class="scroll"><table>
+<div class="cover"><img src="../../assets/art/cells.png" width="720" height="420" alt=""><p>Part of the program's output for one image. The full image is in <a href="#7-the-final-pipeline">step 7</a>.</p></div><div class="scroll"><table>
 <thead>
 <tr>
 <th></th>
@@ -25,87 +25,214 @@
 <tbody>
 <tr>
 <td><strong>Status</strong></td>
-<td>Working</td>
+<td>Working. PyTorch version next</td>
 </tr>
 <tr>
 <td><strong>Role</strong></td>
-<td>All work (personal project)</td>
+<td>Personal project. AI use is <a href="#how-i-used-ai">described below</a></td>
 </tr>
 <tr>
 <td><strong>Tools</strong></td>
-<td>Python, OpenCV</td>
-</tr>
-<tr>
-<td><strong>Result</strong></td>
-<td>Finds and counts cells. Accuracy not measured yet</td>
+<td>Python, OpenCV, scikit-image</td>
 </tr>
 </tbody>
 </table></div>
-<h2 id="images">Images</h2>
-<p class="pics"><img src="images/picture-1.svg" width="32%" alt="Placeholder: a microscope image">
-<img src="images/program-output.png" width="32%" alt="Real labels beside the program output for one image. The labels show 1 white blood cell and 9 red blood cells. The program found 1 white blood cell, 10 red blood cells and 1 platelet"></p>
-<h2 id="problem">Problem</h2>
-<p>Counting cells on a blood smear by eye is slow and repetitive, and two people can count the same image differently. The images also present practical difficulties. Cells touch and overlap, staining and lighting vary between images, and cells at the edge are cut off. A useful program must handle these conditions and still produce a count that can be verified.</p>
-<h3 id="objectives">Objectives</h3>
-<ul>
-<li>Detect individual blood cells in a microscope image.</li>
-<li>Count them.</li>
-<li>Build a baseline that a machine learning model can later be compared against.</li>
-</ul>
-<h2 id="approach">Approach</h2>
-<p><img alt="Pipeline: a microscope image is split into three brightness classes, cleaned up, separated with watershed, and counted by cell type. A PyTorch detector is a planned addition." src="../../assets/diagrams/blood-cell-pipeline.svg" /></p>
-<p>The program uses traditional computer vision. Its rules are written by hand, and nothing is learned from data.</p>
-<ol>
-<li><strong>Load</strong> a blood cell image from a public dataset.</li>
-<li><strong>Detect</strong> the cells with OpenCV.</li>
-<li><strong>Count</strong> the detected white blood cells, red blood cells and platelets.</li>
-</ol>
-<blockquote>
-<p><strong>To be added:</strong> the exact OpenCV operations in step 2, their settings, and why I chose them over the alternatives.</p>
-</blockquote>
-<h3 id="rationale-for-a-rule-based-baseline">Rationale for a rule-based baseline</h3>
-<p>A rule-based version needs no training data, runs on any computer, and can be inspected when it makes a mistake. It also provides a fair baseline. If a trained model cannot outperform it on the same images, the added complexity is not justified.</p>
-<h3 id="dataset">Dataset</h3>
-<blockquote>
-<p><strong>To be added:</strong> the dataset's name, source link, licence, number of images, image size, stain and magnification, and what its labels cover.</p>
-</blockquote>
-<h2 id="testing-and-results">Testing and results</h2>
-<p>Accuracy has not been measured, and no claim about it is made here. I have written an <a href="evaluation/index.html">evaluation plan</a> covering which metrics suit this task, which do not, and how the OpenCV version will be compared with a PyTorch model.</p>
+<h2 id="results">Results</h2>
+<p>Tested on 400 labelled images that were never used for tuning. They come from the PBC part of the <a href="https://github.com/lugan113/TXL-PBC_Dataset">TXL-PBC dataset</a>. A detection counts as correct when its box overlaps a labelled box by at least 0.5.</p>
 <div class="scroll"><table>
 <thead>
 <tr>
-<th>Measure</th>
-<th>OpenCV version</th>
+<th>Cell type</th>
+<th>Precision</th>
+<th>Recall</th>
+<th>F1</th>
+<th>Count error</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Precision, recall and F1 score</td>
-<td>Not measured yet</td>
+<td>White blood cells</td>
+<td>0.94</td>
+<td>0.97</td>
+<td><strong>0.96</strong></td>
+<td>5%</td>
 </tr>
 <tr>
-<td>Counting error per image</td>
-<td>Not measured yet</td>
+<td>Red blood cells</td>
+<td>0.76</td>
+<td>0.79</td>
+<td><strong>0.78</strong></td>
+<td>14%</td>
+</tr>
+<tr>
+<td>Platelets</td>
+<td>0.68</td>
+<td>0.69</td>
+<td><strong>0.69</strong></td>
+<td>33%</td>
 </tr>
 </tbody>
 </table></div>
-<p><strong>This is a student project. It is not a diagnostic tool and should not be used to make health decisions.</strong></p>
-<h3 id="limitations">Limitations</h3>
-<ul>
-<li>Accuracy has not been measured.</li>
-<li>Hand-set rules may not carry over to images with a different stain, lighting or magnification.</li>
-<li>Touching and overlapping cells are a known difficulty for this kind of method. In the <a href="https://github.com/Yousuf-El-Naggar/Yousuf-El-Naggar.github.io/blob/main/projects/blood-cell-detection/images/program-output.png">example output</a>, two overlapping cells share one box, and a platelet is reported where there is none.</li>
-</ul>
-<h2 id="next-steps">Next steps</h2>
+<p>The method does much worse on images from other sources. <a href="#8-measuring-accuracy">Step 8</a> has those scores.</p>
+<h2 id="how-i-got-there">How I got there</h2>
+<h3 id="1-starting-point">1. Starting point</h3>
+<div class="figs n2">
+<figure><img src="images/python-course.png" width="1400" height="859" alt="Screenshot of the YouTube video Learn Python - Full Course for Beginners."><figcaption><a href="https://www.youtube.com/watch?v=rfscVS0vtbw">Learn Python - Full Course for Beginners</a>, freeCodeCamp.org</figcaption></figure>
+<figure><img src="images/opencv-docs.png" width="1400" height="859" alt="Screenshot of the Image Thresholding tutorial in the OpenCV documentation."><figcaption><a href="https://docs.opencv.org/5.0/py_tutorials/py_imgproc/py_thresholding/py_thresholding.html">Image Thresholding</a>, OpenCV-Python tutorials</figcaption></figure>
+</div>
+
+<p>I learned Python from scratch with a YouTube course, then worked through the OpenCV docs.</p>
+<h3 id="2-simple-thresholding">2. Simple thresholding</h3>
+<div class="figs n1">
+<figure><img src="images/simple-thresholds.png" width="1102" height="786" alt="Six panels: the original colour smear, then BINARY, BINARY_INV, TRUNC, TOZERO and TOZERO_INV. Most are nearly blank."><figcaption>The basic threshold types on a BCCD image. Red and blue are swapped in these colours, because OpenCV and matplotlib order them differently</figcaption></figure>
+</div>
+
+<p>I tried BINARY, TRUNC, TOZERO and the other basic types on a colour smear. Almost nothing separated cleanly, so I knew there had to be a different way.</p>
+<h3 id="3-global-threshold-and-otsu-with-a-gaussian-blur">3. Global threshold and Otsu, with a Gaussian blur</h3>
+<div class="figs n2">
+<figure><img src="images/otsu-bccd.png" width="1124" height="820" alt="Global threshold, Otsu, and Otsu after a Gaussian blur on a BCCD image, each with its histogram. The cells merge into dark patches."><figcaption>BCCD image: messy</figcaption></figure>
+<figure><img src="images/otsu-pbc.png" width="1086" height="1131" alt="The same three methods on a PBC image. Otsu separates the cells from the background."><figcaption>PBC image: clean</figcaption></figure>
+</div>
+
+<p>On the BCCD image, Otsu gives a messy result. On a cleaner image, it outlines the cells well. But Otsu only splits an image into two categories, which made it hard to tell red blood cells and platelets apart.</p>
+<h3 id="4-local-thresholds-niblack-sauvola-and-adaptive">4. Local thresholds: Niblack, Sauvola and adaptive</h3>
+<div class="figs n2">
+<figure><img src="images/local-thresholds.png" width="1000" height="894" alt="Four panels: the original smear, a global threshold, Niblack and Sauvola. Niblack fills the image with noise and Sauvola keeps only fragments."><figcaption>Global, Niblack and Sauvola thresholds</figcaption></figure>
+<figure><img src="images/adaptive.png" width="644" height="506" alt="Adaptive threshold result: a dark image with only small fragments of cell edges."><figcaption>Adaptive threshold</figcaption></figure>
+</div>
+
+<p>After doing a lot of research into different methods, I saw on some websites that CS students used Niblack's and Sauvola's methods. I was disappointed by the results, because they pick up edges and noise instead of whole cells.</p>
+<h3 id="5-first-detection-contours-and-centers">5. First detection: contours and centers</h3>
+<div class="figs n1">
+<figure><img src="images/first-detection.png" width="1080" height="1089" alt="A smear with green contours around the cells and a small marked center in each one."><figcaption>Contours in green, with a center marked on each cell</figcaption></figure>
+</div>
+
+<p>I used Otsu, then drew contours and marked the center of each cell. To tell the cells apart, I thought I could measure the distance from the center and sort them into categories based on that. It didn't work that well either.</p>
+<h3 id="6-the-breakthrough-multi-otsu">6. The breakthrough: multi-Otsu</h3>
+<div class="figs n1 wide">
+<figure><img src="images/multi-otsu-histogram.png" width="1550" height="546" alt="The original smear, its histogram with two threshold lines, and the multi-Otsu result with the nucleus in blue, the red cells in green and the background in dark red."><figcaption>The two thresholds (red lines) split the histogram into three classes: nuclei in blue, red cells in green and background in dark red</figcaption></figure>
+</div>
+
+<p>Multi-Otsu was the big breakthrough. It uses a second threshold to add a third category, which separated white blood cells and platelets from red blood cells.</p>
+<h3 id="7-the-final-pipeline">7. The final pipeline</h3>
+<p><img alt="Pipeline: a greyscale microscope image is split into three brightness classes with multi-Otsu, cleaned up, separated with watershed, and counted by cell type. A planned PyTorch detector will be compared on the same images." src="../../assets/diagrams/blood-cell-pipeline.svg" /></p>
 <ol>
-<li>Document the current pipeline and its settings.</li>
-<li>Run the evaluation plan and publish the results, including failures.</li>
-<li>Start the <a href="../pytorch-imaging/index.html">PyTorch version</a> and compare the two on the same images.</li>
+<li><strong>Clean up</strong> the masks using methods from the OpenCV library, and fill the pale centers of the red cells so each one is a solid shape.</li>
+<li><strong>Join</strong> the lobes of each nucleus.</li>
+<li><strong>Sort</strong> the dark shapes by size: a large one is a white cell and a small one is a platelet.</li>
+<li><strong>Split</strong> touching red cells with watershed, starting from the center of each cell.</li>
 </ol>
+<p>The full code is in the <a href="https://github.com/Yousuf-El-Naggar/Yousuf-El-Naggar.github.io/blob/main/projects/blood-cell-detection/detect_cells.py">detect program</a>.</p>
+<div class="figs n1 wide">
+<figure><img src="images/pipeline-steps.png" width="1791" height="1261" alt="Six panels: three classes, cleaned red cells, nuclei and platelets, distance map with centers, regions after watershed, and the labelled result."><figcaption>Each step of the final program on one image</figcaption></figure>
+</div>
+
+<div class="figs n1 wide">
+<figure><img src="images/program-output.png" width="1440" height="1452" alt="Final labelled result for one image, with the white cell, red cells and platelet boxed"><figcaption>The final labelled result on a clean image. Step 8 shows typical results, with their mistakes</figcaption></figure>
+</div>
+
+<h3 id="8-measuring-accuracy">8. Measuring accuracy</h3>
+<p>I scored the program against TXL-PBC, which has 1,260 images from four sources. The settings were chosen on 100 images, and the scores at the top come from 400 others.</p>
+<p><strong>My original code only catered for the one image I was testing on.</strong> I had to rescale all the size settings so I could see if my techniques actually worked on the full dataset. These are the F1 scores on the same 400 images:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Cell type</th>
+<th>Original settings</th>
+<th>Resized settings</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>White blood cells</td>
+<td>0.00</td>
+<td>0.96</td>
+</tr>
+<tr>
+<td>Red blood cells</td>
+<td>0.00</td>
+<td>0.78</td>
+</tr>
+<tr>
+<td>Platelets</td>
+<td>0.02</td>
+<td>0.69</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The method does not carry over to every source.</strong> These are the F1 scores with the resized settings:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Images</th>
+<th>White cells</th>
+<th>Red cells</th>
+<th>Platelets</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PBC</td>
+<td>500</td>
+<td>0.96</td>
+<td>0.78</td>
+<td>0.70</td>
+</tr>
+<tr>
+<td>Raabin-WBC</td>
+<td>500</td>
+<td>0.31</td>
+<td>0.47</td>
+<td>0.00</td>
+</tr>
+<tr>
+<td>BCDD</td>
+<td>100</td>
+<td>0.38</td>
+<td>0.47</td>
+<td>0.00</td>
+</tr>
+<tr>
+<td>BCCD</td>
+<td>160</td>
+<td>0.30</td>
+<td>0.38</td>
+<td>0.13</td>
+</tr>
+<tr>
+<td>All of TXL-PBC</td>
+<td>1,260</td>
+<td>0.45</td>
+<td>0.57</td>
+<td>0.23</td>
+</tr>
+</tbody>
+</table></div>
+<p>These are typical images, picked because each has the median score for its source. The real labels are on the left and my output is on the right.</p>
+<div class="figs n4">
+<figure><img src="images/example-pbc.png" width="1210" height="616" alt="Real labels beside the program output for one PBC image."><figcaption><strong>PBC:</strong> finds the white cell and nearly all red cells. Two overlapping cells share one box</figcaption></figure>
+<figure><img src="images/example-raabin.png" width="1210" height="616" alt="Real labels beside the program output for one Raabin-WBC image."><figcaption><strong>Raabin-WBC:</strong> extra white cell boxes appear on dark red cells</figcaption></figure>
+<figure><img src="images/example-bcdd.png" width="1210" height="616" alt="Real labels beside the program output for one BCDD image."><figcaption><strong>BCDD:</strong> crowded red cells merge into big blobs</figcaption></figure>
+<figure><img src="images/example-bccd.png" width="1210" height="616" alt="Real labels beside the program output for one BCCD image."><figcaption><strong>BCCD:</strong> red cells get split into small fragments</figcaption></figure>
+</div>
+
+<p>The sources differ in stain, and also in image size and how crowded the cells are.</p>
+<h3 id="9-next-step-pytorch">9. Next step: PyTorch</h3>
+<p>I will train a model and score it with the same evaluation code. The plan is on the <a href="../pytorch-imaging/index.html">PyTorch page</a>.</p>
+<h2 id="final-thoughts-and-what-i-learned">Final thoughts and what I learned</h2>
+<p>This project was really tedious and difficult. At the start, I didn't know how to get the images to threshold properly, and my results were terrible in the beginning. Through multi-Otsu, cleaning the images and watershed, I was able to figure it out.</p>
+<h2 id="how-i-used-ai">How I used AI</h2>
+<p>I built the thresholding steps (1 to 6) myself through trial and error. I used Claude (an AI assistant) to:</p>
+<ul>
+<li>build the evaluation that compares my detections with labelled images</li>
+<li>debug and refine the final pipeline, including the watershed step and how cells are sorted by size</li>
+<li>adapt the size settings to smaller images, adjust the boxes, and write the search that chose the final settings</li>
+</ul>
 <h2 id="references">References</h2>
 <ul>
-<li>Example image: <a href="https://github.com/lugan113/TXL-PBC_Dataset">TXL-PBC dataset</a> (MIT licence)</li>
-<li>OpenCV, <a href="https://docs.opencv.org/3.4/d3/db4/tutorial_py_watershed.html">Image segmentation with the watershed algorithm</a>, one common method for separating touching objects</li>
+<li>Steps 2 and 4, and the first image in step 3: <a href="https://github.com/Shenggan/BCCD_Dataset">BCCD dataset</a> (MIT licence). The other cell images are from TXL-PBC (MIT licence). Steps 3, 5 and 6 were redrawn on a TXL-PBC image, because my first test image was a stock photo</li>
+<li>Gan, Li and Wang, <a href="https://doi.org/10.1038/s41597-025-05980-z">A Curated and Re-annotated Peripheral Blood Cell Dataset Integrating Four Public Resources</a>, <em>Scientific Data</em>, 2025. This is the TXL-PBC dataset</li>
 </ul>
 </article>
 </main>

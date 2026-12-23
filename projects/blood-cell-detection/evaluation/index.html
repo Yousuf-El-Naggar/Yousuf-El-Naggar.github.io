@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Evaluation plan: blood cell detection | Yousuf El-Naggar</title>
-<meta name="description" content="This plan sets out how I will measure the OpenCV program, and later compare it with a PyTorch model. No results exist yet.">
+<meta name="description" content="This plan sets out how I will measure the OpenCV program, and later compare it with a PyTorch model. The first OpenCV results are in step 8 of the project page. Checking the labels, uncertainty intervals and timing are still to do.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="../../../assets/css/site.css">
@@ -14,7 +14,7 @@
 <main class="doc">
 <article id="content">
 <h1 id="evaluation-plan-blood-cell-detection">Evaluation plan: blood cell detection</h1>
-<p>This plan sets out how I will measure the OpenCV program, and later compare it with a PyTorch model. No results exist yet.</p>
+<p>This plan sets out how I will measure the OpenCV program, and later compare it with a PyTorch model. The first OpenCV results are in <a href="https://github.com/Yousuf-El-Naggar/Yousuf-El-Naggar.github.io/blob/main/projects/blood-cell-detection/README.md#8-measuring-accuracy">step 8 of the project page</a>. Checking the labels, uncertainty intervals and timing are still to do.</p>
 <p><img alt="Evaluation flow: labelled images are split into tuning and held-out sets. Both detectors run on the same held-out images, detections are matched to labels, and metrics are calculated." src="../../../assets/diagrams/evaluation-flow.svg" /></p>
 <h2 id="two-separate-questions">Two separate questions</h2>
 <div class="scroll"><table>
@@ -101,6 +101,7 @@
 <li>Compare image by image, and give an interval for the difference.</li>
 <li>Record time per image on the same computer, since speed is part of the trade-off.</li>
 </ul>
+<p>The OpenCV scores are for white cells, red cells and platelets, in that order, on 400 held-out PBC images from TXL-PBC.</p>
 <div class="scroll"><table>
 <thead>
 <tr>
@@ -112,22 +113,22 @@
 <tbody>
 <tr>
 <td>Precision</td>
-<td>Not measured yet</td>
+<td>0.94, 0.76, 0.68</td>
 <td>Not built yet</td>
 </tr>
 <tr>
 <td>Recall</td>
-<td>Not measured yet</td>
+<td>0.97, 0.79, 0.69</td>
 <td>Not built yet</td>
 </tr>
 <tr>
 <td>F1 score</td>
-<td>Not measured yet</td>
+<td>0.96, 0.78, 0.69</td>
 <td>Not built yet</td>
 </tr>
 <tr>
-<td>Mean absolute counting error</td>
-<td>Not measured yet</td>
+<td>Mean absolute counting error (cells per image)</td>
+<td>0.06, 1.69, 0.36</td>
 <td>Not built yet</td>
 </tr>
 <tr>

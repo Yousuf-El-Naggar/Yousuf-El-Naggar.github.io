@@ -68,6 +68,7 @@
 </blockquote>
 <h2 id="testing-and-results">Testing and results</h2>
 <p>The metrics, matching rule and comparison method are fixed in advance in the <a href="../blood-cell-detection/evaluation/index.html">evaluation plan</a>. This model will also report mean Average Precision, because it gives a confidence score for each detection.</p>
+<p>The OpenCV scores are for white cells, red cells and platelets, in that order, on 400 held-out images.</p>
 <div class="scroll"><table>
 <thead>
 <tr>
@@ -79,12 +80,12 @@
 <tbody>
 <tr>
 <td>F1 score</td>
-<td>Not measured yet</td>
+<td>0.96, 0.78, 0.69</td>
 <td>Not built yet</td>
 </tr>
 <tr>
-<td>Mean absolute counting error</td>
-<td>Not measured yet</td>
+<td>Mean absolute counting error (cells per image)</td>
+<td>0.06, 1.69, 0.36</td>
 <td>Not built yet</td>
 </tr>
 <tr>
