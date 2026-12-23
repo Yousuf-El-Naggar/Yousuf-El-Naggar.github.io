@@ -10,7 +10,7 @@ I am a third-year Electrical Engineering Co-op student at Dalhousie University i
 
 | Project | What it is | Tools | Status |
 | --- | --- | --- | --- |
-| [Blood cell detection and analysis](projects/blood-cell-detection/README.md) | Detects and counts blood cells in microscope images and flags those with an unusual appearance | Python, OpenCV | Working, formal evaluation not done yet |
+| [Blood cell detection and analysis](projects/blood-cell-detection/README.md) | Detects and counts white blood cells, red blood cells and platelets in microscope images | Python, OpenCV | Working, formal evaluation not done yet |
 | [Educational biosensing board](projects/surge-biosensing-board/README.md) | Analog bandpass filter for EEG signals. Third place, SURGE Innovation Hackathon | Analog design, MATLAB | Designed and analysed in theory, not tested in hardware |
 | [Tremor measurement with a gyroscope](projects/tremor-measurement/README.md) | A wrist sensor that measures the frequency and strength of hand tremor | Arduino Nano, gyroscope, Python | Planned, not built yet |
 | [ECG front end with on-chip heartbeat detection](projects/ecg-front-end/README.md) | A circuit for small heart signals, with heartbeat detection on an Arduino Nano | Analog design, PCB layout, C++ | Planned, not built yet |

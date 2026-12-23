@@ -16,7 +16,7 @@
 <h1 id="evaluation-plan-blood-cell-detection">Evaluation plan: blood cell detection</h1>
 <p>This plan sets out how I will measure the OpenCV program, and later compare it with a PyTorch model. No results exist yet.</p>
 <p><img alt="Evaluation flow: labelled images are split into tuning and held-out sets. Both detectors run on the same held-out images, detections are matched to labels, and metrics are calculated." src="../../../assets/diagrams/evaluation-flow.svg" /></p>
-<h2 id="three-separate-questions">Three separate questions</h2>
+<h2 id="two-separate-questions">Two separate questions</h2>
 <div class="scroll"><table>
 <thead>
 <tr>
@@ -32,10 +32,6 @@
 <tr>
 <td>Is the count right?</td>
 <td>Mean absolute counting error and average bias per image</td>
-</tr>
-<tr>
-<td>Are the unusual cell flags right?</td>
-<td>Sensitivity, specificity and a confusion matrix, per cell</td>
 </tr>
 </tbody>
 </table></div>
@@ -77,7 +73,7 @@
 </tr>
 <tr>
 <td>Confusion matrix</td>
-<td>Only for flags or cell types</td>
+<td>Only for cell types</td>
 <td>Needs a true label for every cell</td>
 </tr>
 <tr>
@@ -146,8 +142,6 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="evaluating-the-unusual-cell-flags">Evaluating the unusual cell flags</h2>
-<p>This needs a reliable label, normal or abnormal, for each cell. Without one, the honest options are to report how often the program raises a flag and to show examples. Abnormal cells are likely to be rare, so plain accuracy would be misleading: a program that never flags anything would still score well.</p>
 <h2 id="running-the-scoring-script">Running the scoring script</h2>
 <p><code>evaluate.py</code> uses only the Python standard library. It reads two CSV files, one with the labels and one with the detections. Both need the columns <code>image,x1,y1,x2,y2</code>. Images with no cells need a row with the image name and empty coordinates, so they still count.</p>
 <pre><code>python evaluate.py labels.csv detections.csv
