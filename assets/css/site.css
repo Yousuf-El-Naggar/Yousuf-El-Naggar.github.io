@@ -47,6 +47,7 @@ a.card:hover img{border-color:var(--ink)}
 a.card:hover h3{text-decoration:underline;text-underline-offset:4px}
 .card p{margin:8px 0 12px}
 .card span{margin-top:auto;font-size:15px;color:var(--soft)}
+.ahead{margin-top:64px;font-size:clamp(20px,2vw,24px);line-height:1.45;font-weight:600;max-width:44ch;text-wrap:balance}
 .contact{background:var(--pale);padding-block:clamp(48px,6vw,80px)}
 .contact p{margin-top:14px}
 .contact dd{overflow-wrap:anywhere}
