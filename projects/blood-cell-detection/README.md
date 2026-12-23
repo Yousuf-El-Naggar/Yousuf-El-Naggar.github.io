@@ -12,7 +12,7 @@ A Python and OpenCV program that finds and counts blood cells in microscope imag
 ## Images
 
 <img src="images/picture-1.svg" width="32%" alt="Placeholder: a microscope image">
-<img src="images/picture-2.svg" width="32%" alt="Placeholder: the program's output">
+<img src="images/program-output.png" width="32%" alt="Program output for one image, with the counts: 1 white blood cell, 32 red blood cells and 1 platelet">
 <img src="images/picture-3.svg" width="32%" alt="Placeholder: an unusual cell being flagged">
 
 ## Problem
@@ -34,7 +34,7 @@ The program uses traditional computer vision. Its rules are written by hand, and
 
 1. **Load** a blood cell image from a public dataset.
 2. **Detect** the cells with OpenCV.
-3. **Count** the detected cells.
+3. **Count** the detected white blood cells, red blood cells and platelets.
 4. **Check** each cell for features that look unusual.
 5. **Alert** the user when a cell is flagged.
 
@@ -70,7 +70,7 @@ A medical finding needs much more: expert-labelled data, testing on images from 
 
 - Accuracy has not been measured.
 - Hand-set rules may not carry over to images with a different stain, lighting or magnification.
-- Touching and overlapping cells are a known difficulty for this kind of method.
+- Touching and overlapping cells are a known difficulty for this kind of method. In the [example output](images/program-output.png), some overlapping cells share one box, and some cells at the edges are not counted.
 - What counts as "unusual" has not been checked against expert labels.
 
 ## Next steps

@@ -14,13 +14,19 @@ REPO = "https://github.com/Yousuf-El-Naggar/Yousuf-El-Naggar.github.io/blob/main
 PAGES = [p for p in ROOT.glob("projects/**/README.md")
          if "_template" not in p.parts and p.parent.name not in ("images", "analysis")]
 
-# Illustration at the top of each page
+# Picture at the top of each page
 COVERS = {
-    "projects/blood-cell-detection": "cells",
-    "projects/surge-biosensing-board": "filter",
-    "projects/tremor-measurement": "tremor",
-    "projects/ecg-front-end": "ecg",
-    "projects/pytorch-imaging": "network",
+    "projects/blood-cell-detection": "cells.png",
+    "projects/surge-biosensing-board": "filter.svg",
+    "projects/tremor-measurement": "tremor.svg",
+    "projects/ecg-front-end": "ecg.svg",
+    "projects/pytorch-imaging": "network.svg",
+}
+
+CAPTIONS = {
+    "projects/blood-cell-detection": '<p>Part of the program\'s output for one image. '
+                                     '<a href="images/program-output.png">View the full image</a></p>',
+    "projects/surge-biosensing-board": "<p>Illustration only. This is not the team's circuit.</p>",
 }
 
 TEMPLATE = """<!DOCTYPE html>
@@ -70,8 +76,8 @@ def build(path):
     root = "../" * len(Path(folder).parts)
     if folder in COVERS:
         art = COVERS[folder]
-        note = "<p>Illustration only. This is not the team's circuit.</p>" if art == "filter" else ""
-        cover = f'<div class="cover"><img src="{root}assets/art/{art}.svg" width="720" height="420" alt="">{note}</div>'
+        note = CAPTIONS.get(folder, "")
+        cover = f'<div class="cover"><img src="{root}assets/art/{art}" width="720" height="420" alt="">{note}</div>'
         body = body.replace('<div class="scroll">', cover + '<div class="scroll">', 1)
     summary = re.search(r"<h1.*?</h1>\s*<p>(.*?)</p>", body, re.S)[1]
     page = TEMPLATE.format(

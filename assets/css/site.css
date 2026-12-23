@@ -64,7 +64,7 @@ footer a{color:inherit}
 .doc .cover{margin-block:32px}
 .cover p{margin-top:8px;font-size:15px;color:var(--soft)}
 .doc article .pics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;max-width:none}
-.pics img{width:100%}
+.pics img{width:100%;aspect-ratio:4/3;object-fit:cover}
 .doc article h2{margin:52px 0 14px;font-size:27px}
 .doc article h3{margin:32px 0 10px}
 .doc article li{margin-block:7px;max-width:64ch}
