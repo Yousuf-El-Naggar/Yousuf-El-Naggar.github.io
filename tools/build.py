@@ -19,7 +19,7 @@ COVERS = {
     "projects/blood-cell-detection": ("cells", "#f8d3d6"),
     "projects/surge-biosensing-board": ("filter", "#fbe5a3"),
     "projects/embedded-systems": ("arduino", "#cde3f3"),
-    "projects/fsae-electrical": ("car", "#ffd8bd"),
+    "projects/ecg-front-end": ("ecg", "#ffd8bd"),
     "projects/pytorch-imaging": ("network", "#e2d6f4"),
 }
 

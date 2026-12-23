@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ECG front end with on‑chip heartbeat detection | Yousuf El-Naggar</title>
+<meta name="description" content="Planned. Nothing has been built or measured yet. A circuit that amplifies and cleans up a heart signal, and an Arduino Nano that finds each heartbeat by itself, without a computer.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Gabarito:wght@600&display=swap">
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header><a href="../../index.html">Yousuf El-Naggar</a><nav aria-label="Main"><a href="../../index.html#projects">Projects</a><a href="../../index.html#about">About</a><a href="../../index.html#contact">Contact</a></nav></header>
+<main class="doc">
+<div class="cover" style="--cover:#ffd8bd"><img src="../../assets/art/ecg.svg" width="720" height="520" alt=""></div>
+<article id="content">
+<h1 id="ecg-front-end-with-onchip-heartbeat-detection">ECG front end with on‑chip heartbeat detection</h1>
+<p><strong>Planned. Nothing has been built or measured yet.</strong> A circuit that amplifies and cleans up a heart signal, and an Arduino Nano that finds each heartbeat by itself, without a computer.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Status</strong></td>
+<td>Planned for winter break</td>
+</tr>
+<tr>
+<td><strong>My part</strong></td>
+<td>Everything. It's a personal project</td>
+</tr>
+<tr>
+<td><strong>Tools</strong></td>
+<td>LTspice, KiCad, Arduino Nano, C++, Python</td>
+</tr>
+<tr>
+<td><strong>Result</strong></td>
+<td>None yet</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="pictures">Pictures</h2>
+<p class="pics"><img src="images/picture-1.svg" width="32%" alt="Placeholder: the circuit schematic">
+<img src="images/picture-2.svg" width="32%" alt="Placeholder: the breadboard build">
+<img src="images/picture-3.svg" width="32%" alt="Placeholder: heartbeats on the oscilloscope"></p>
+<h2 id="the-problem">The problem</h2>
+<p>An ECG signal is only about 1 mV. Interference from 60 Hz mains wiring can be much larger, and the electrodes add a slow offset of their own. The circuit has to bring out the small signal and hold back the rest. Then the software has to find every heartbeat on a chip with little memory and no floating-point hardware.</p>
+<h3 id="goals">Goals</h3>
+<ul>
+<li>Design an amplifier and filters for a 1 mV signal.</li>
+<li>Detect heartbeats on the Arduino Nano in real time.</li>
+<li>Set targets first, then test against each one.</li>
+<li>Lay out a circuit board once the breadboard version works.</li>
+</ul>
+<h2 id="what-ill-do">What I'll do</h2>
+<p><img alt="Planned signal path: a test signal of about 1 mV, an amplifier that rejects 60 Hz pickup, filters that keep 0.5 to 40 Hz, and an Arduino Nano that finds each heartbeat." src="../../assets/diagrams/ecg-signal-path.svg" /></p>
+<ol>
+<li><strong>Amplify.</strong> An instrumentation amplifier boosts the difference between its two inputs and rejects what they share, which is where most 60 Hz pickup appears.</li>
+<li><strong>Filter.</strong> Analog filters keep roughly 0.5 to 40 Hz. That removes slow drift below and noise above.</li>
+<li><strong>Sample.</strong> The Nano reads the signal at a steady rate. Uneven timing would distort the beat intervals.</li>
+<li><strong>Detect.</strong> The program looks for the sharp spike in each heartbeat, using whole-number arithmetic to stay fast.</li>
+</ol>
+<p>I'll simulate the circuit in LTspice before building it, so I have a prediction to compare with each measurement.</p>
+<h3 id="safety">Safety</h3>
+<p>Every test uses simulated or recorded signals, so nobody needs to be connected to the circuit. This is a learning prototype and not a medical device.</p>
+<h2 id="testing-and-results">Testing and results</h2>
+<p>These are targets, set before the design. None has been measured yet.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Requirement</th>
+<th>Target</th>
+<th>How I'll test it</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gain</td>
+<td>Within 5% of the design</td>
+<td>1 mV sine wave</td>
+<td>Not yet</td>
+</tr>
+<tr>
+<td>Bandwidth</td>
+<td>0.5 to 40 Hz, corners within 10%</td>
+<td>Frequency sweep</td>
+<td>Not yet</td>
+</tr>
+<tr>
+<td>Rejection of 60 Hz common to both inputs</td>
+<td>At least 80 dB</td>
+<td>Same signal on both inputs</td>
+<td>Not yet</td>
+</tr>
+<tr>
+<td>Noise, referred to the input</td>
+<td>At most 30 µV peak to peak</td>
+<td>Inputs shorted</td>
+<td>Not yet</td>
+</tr>
+<tr>
+<td>Sampling timing</td>
+<td>Jitter below 1%</td>
+<td>Oscilloscope on an output pin</td>
+<td>Not yet</td>
+</tr>
+<tr>
+<td>Heartbeat detection</td>
+<td>At least 99% sensitivity and positive predictivity</td>
+<td>Recorded ECGs replayed to the Nano</td>
+<td>Not yet</td>
+</tr>
+</tbody>
+</table></div>
+<p>Sensitivity is the share of real heartbeats that are found. Positive predictivity is the share of detections that are real heartbeats. The recordings will come from the <a href="https://physionet.org/content/mitdb/1.0.0/">MIT-BIH Arrhythmia Database</a>, where the beats are already labelled.</p>
+<h2 id="whats-next">What's next</h2>
+<ul>
+<li>Gather the parts and simulate the circuit</li>
+<li>Build it on a breadboard and record the analog tests</li>
+<li>Write the heartbeat detection and score it on recorded ECGs</li>
+<li>Repeat the scoring with <a href="https://physionet.org/content/nstdb/1.0.0/">added noise</a>, to see where it starts to fail</li>
+<li>Lay out the circuit board</li>
+<li>Publish the test report, including anything that misses its target</li>
+</ul>
+<h2 id="references">References</h2>
+<ul>
+<li>PhysioNet, <a href="https://physionet.org/content/mitdb/1.0.0/">MIT-BIH Arrhythmia Database</a></li>
+<li>PhysioNet, <a href="https://physionet.org/content/nstdb/1.0.0/">MIT-BIH Noise Stress Test Database</a></li>
+<li>Analog Devices, <a href="https://www.analog.com/en/products/ad8232.html">AD8232 heart rate monitor front end</a>, a single-chip version to compare against</li>
+</ul>
+</article>
+</main>
+<footer><a href="../../index.html#projects">All projects</a><a href="https://github.com/Yousuf-El-Naggar/Yousuf-El-Naggar.github.io/blob/main/projects/ecg-front-end/README.md">View this page on GitHub</a></footer>
+</body>
+</html>
