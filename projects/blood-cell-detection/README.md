@@ -127,7 +127,7 @@ The sources differ in stain, and also in image size and how crowded the cells ar
 
 ### 9. Next step: PyTorch
 
-I will train a model and score it with the same evaluation code. The plan is on the [PyTorch page](../pytorch-imaging/README.md).
+I will train a model and score it with the same evaluation code.
 
 ## Final thoughts and what I learned
 

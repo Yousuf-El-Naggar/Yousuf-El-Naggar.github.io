@@ -18,9 +18,6 @@ PAGES = [p for p in ROOT.glob("projects/**/README.md")
 COVERS = {
     "projects/blood-cell-detection": "cells.png",
     "projects/surge-biosensing-board": "filter-breadboard.jpg",
-    "projects/tremor-measurement": "tremor.svg",
-    "projects/ecg-front-end": "ecg.svg",
-    "projects/pytorch-imaging": "network.svg",
 }
 
 CAPTIONS = {
