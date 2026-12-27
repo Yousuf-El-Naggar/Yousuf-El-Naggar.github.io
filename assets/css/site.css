@@ -1,7 +1,7 @@
 :root{color-scheme:light;--ink:#1b2a41;--soft:#526079;--red:#b3322c;--teal:#1f7474;--pale:#f3f6f9;--rule:#d5dde6}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:16px}
-body{margin:0;background:#fff;color:var(--ink);font:17px/1.65 "Libre Franklin","Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.65 "IBM Plex Sans","Helvetica Neue",Arial,sans-serif;overflow-x:clip}
 h1,h2,h3{font-weight:700;line-height:1.2;letter-spacing:-.012em;margin:0;text-wrap:balance}
 h1{font-size:clamp(36px,4.6vw,56px);line-height:1.1;letter-spacing:-.025em}
 h2{font-size:clamp(26px,2.5vw,32px)}

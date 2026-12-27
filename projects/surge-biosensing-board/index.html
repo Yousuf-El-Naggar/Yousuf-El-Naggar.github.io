@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Educational biosensing board: analog EEG filter | Yousuf El-Naggar</title>
-<meta name="description" content="An analog bandpass filter, designed to reduce out-of-band noise in EEG signals, for an educational biosensing board. The team placed third at the SURGE Innovation Hackathon.">
+<title>BiSy: a low-cost educational biosensing board | Yousuf El-Naggar</title>
+<meta name="description" content="The idea that won us third place in the SURGE NeuroHackathon.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="../../assets/css/site.css">
 </head>
 <body>
@@ -13,140 +13,92 @@
 <header><a href="../../index.html">Yousuf El-Naggar</a><nav aria-label="Main"><a href="../../index.html#about">About</a><a href="../../index.html#projects">Projects</a><a href="../../index.html#contact">Get in touch</a></nav></header>
 <main class="doc">
 <article id="content">
-<h1 id="educational-biosensing-board-analog-eeg-filter">Educational biosensing board: analog EEG filter</h1>
-<p>An analog bandpass filter, designed to reduce out-of-band noise in EEG signals, for an educational biosensing board. The team placed <strong>third at the SURGE Innovation Hackathon</strong>.</p>
-<div class="cover"><img src="../../assets/art/filter-breadboard.jpg" alt=""><p>The filter circuit on a breadboard.</p></div><div class="scroll"><table>
-<thead>
-<tr>
-<th></th>
-<th></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>Status</strong></td>
-<td>Designed and analysed in theory. Not tested in hardware</td>
-</tr>
-<tr>
-<td><strong>Role</strong></td>
-<td>The analog bandpass filter</td>
-</tr>
-<tr>
-<td><strong>Tools</strong></td>
-<td>Circuit design, MATLAB</td>
-</tr>
-<tr>
-<td><strong>Result</strong></td>
-<td>Third place at the SURGE Innovation Hackathon</td>
-</tr>
-</tbody>
-</table></div>
-<h2 id="images">Images</h2>
-<p class="pics"><img src="images/picture-1.svg" width="32%" alt="Placeholder: the circuit board">
-<img src="images/picture-2.svg" width="32%" alt="Placeholder: the filter schematic">
-<img src="images/picture-3.svg" width="32%" alt="Placeholder: our presentation to the judges"></p>
-<h2 id="problem">Problem</h2>
-<p>EEG electrodes on the scalp pick up signals <a href="https://www.medicine.mcgill.ca/physio/vlab/biomed_signals/eeg_n.htm">measured in microvolts</a>. Noise can easily be larger than the signal itself. Slow drift comes from the electrodes and from movement, and higher-frequency noise comes from muscles and nearby electronics.</p>
-<p>Much of that noise sits at frequencies outside the range of interest. A bandpass filter keeps the wanted range and reduces what lies above and below it. Doing this in analog hardware, before the signal is digitized, matters for two reasons:</p>
+<h1 id="bisy-a-low-cost-educational-biosensing-board">BiSy: a low-cost educational biosensing board</h1>
+<p>The idea that won us <strong>third place</strong> in the SURGE NeuroHackathon.</p>
+<div class="cover"><img src="../../assets/art/filter-breadboard.jpg" alt=""><p>The filter circuit on a breadboard.</p></div><h2 id="the-story">The story</h2>
+<h3 id="1-why-we-wanted-to-build-our-own">1. Why we wanted to build our own</h3>
+<p>At the hackathon, teams were offered the <a href="https://shop.openbci.com/products/cyton-biosensing-board-8-channel">OpenBCI Cyton</a>, an 8-channel board that reads EEG, the electrical activity of the brain. It is really expensive: it sells for <strong>US$1,249</strong>.</p>
+<div class="figs n1">
+<figure><img src="images/openbci-cyton.jpg" width="600" height="600" alt="Front of the OpenBCI Cyton, a white eight-sided circuit board with gold electrode pins along the top"><figcaption>The OpenBCI Cyton. Photo: <a href="https://shop.openbci.com/products/cyton-biosensing-board-8-channel">OpenBCI</a></figcaption></figure>
+</div>
+
+<p>That is a lot of money for a student who just wants to learn. As engineering students, we thought we could make a filter ourselves that would work somewhat as effectively, using parts we already had. The filter is only one part of what a full board does, and we have not tested ours against one.</p>
+<h3 id="2-our-idea">2. Our idea</h3>
+<p>We came up with BiSy, a board that students can use to learn about EEG. We wanted it to be:</p>
 <ul>
-<li>Large out-of-band noise uses up the converter's input range and leaves less resolution for the EEG.</li>
-<li>Noise above half the sampling rate folds back into the EEG band during sampling. Software cannot remove it afterwards.</li>
+<li><strong>Modular:</strong> each stage can be understood or swapped on its own</li>
+<li><strong>Accessible:</strong> built around common parts</li>
+<li><strong>Educational:</strong> students learn how EEG works by using it</li>
+<li><strong>Expandable:</strong> it can be scaled up</li>
 </ul>
-<h3 id="objectives">Objectives</h3>
+<p><img alt="The four planned stages: acquire with a differential amplifier, filter with low-pass and high-pass stages and gain, digitize with a high-resolution ADC, then process and send with an ESP and microprocessor. Only the filter was laid out on a breadboard." src="../../assets/diagrams/bisy-stages.svg" /></p>
+<h3 id="3-building-the-filter">3. Building the filter</h3>
+<p>I took on the filter because it was really intriguing and I wanted the challenge. It has three main jobs:</p>
 <ul>
-<li>Design an analog bandpass filter suited to EEG signals.</li>
-<li>Analyse its expected behaviour before building it.</li>
-<li>Fit it into a board concept that students could learn from.</li>
-<li>Present the design to a panel of judges.</li>
+<li><strong>High-pass:</strong> reduces slow drift</li>
+<li><strong>Low-pass:</strong> reduces fast noise</li>
+<li><strong>Gain:</strong> makes the cleaned signal bigger</li>
 </ul>
-<h2 id="approach">Approach</h2>
-<p><img alt="Intended signal path: EEG electrodes, then the analog bandpass filter, which was my part, then an ESP or similar module, which we did not have for testing." src="../../assets/diagrams/surge-signal-path.svg" /></p>
-<p>A bandpass filter is described by a few quantities, and each one is a design decision:</p>
+<p>We laid it out on a breadboard with op-amps, resistors and capacitors.</p>
+<p>This is the circuit we were aiming for, in theory:</p>
+<p><img alt="Schematic of the filter in six stages: input buffer, high-pass, buffer, low-pass, and two gain stages, using four op-amps." src="../../assets/diagrams/bisy-schematic.svg" /></p>
+<p>The high-pass and low-pass are each one resistor and one capacitor. The op-amps between them stop one stage from affecting the next, and the last two make the signal bigger.</p>
+<h3 id="4-the-problem">4. The problem</h3>
+<p>I didn't have the right peripherals to make the filter. I could only use what was in my second-year lab kit.</p>
+<div class="figs n1 wide">
+<figure><img src="images/lab-kit.jpg" width="1400" height="986" alt="A box of lab kit parts: breadboards, a case of resistors and LEDs, small bags of components, jumper wires and a USB cable"><figcaption>My lab kit</figcaption></figure>
+</div>
+
+<p>That is why I needed so many amplifiers, and why the circuit looks so confusing.</p>
+<h3 id="5-virtual-demo">5. Virtual demo</h3>
+<p>With the hardware we had, a physical demo wasn't possible. We showed what the filter should do in MATLAB instead.</p>
+<div class="figs n1 wide">
+<figure><img src="images/before-after.png" width="1830" height="863" alt="MATLAB plots of a signal before and after filtering. Slow drift near 0.25 Hz and hum at 60 Hz are lower afterwards, while the 4 to 30 Hz range is almost unchanged."><figcaption>A noisy test signal before and after the filter, in MATLAB</figcaption></figure>
+</div>
+
 <div class="scroll"><table>
 <thead>
 <tr>
-<th>Quantity</th>
-<th>What it controls</th>
+<th>Part of the signal</th>
+<th>How much is left</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Lower cutoff</td>
-<td>How much slow drift is removed, and how much of the slowest EEG activity is lost with it</td>
+<td>Slow drift, 0.25 Hz</td>
+<td>33%</td>
 </tr>
 <tr>
-<td>Upper cutoff</td>
-<td>How much high-frequency noise is removed, and which EEG bands are kept</td>
+<td>Alpha brain waves, 10 Hz</td>
+<td><strong>93%</strong></td>
 </tr>
 <tr>
-<td>Order</td>
-<td>How sharply the filter separates wanted from unwanted. A higher order needs more parts and is more sensitive to their tolerances</td>
-</tr>
-<tr>
-<td>Passband gain</td>
-<td>How large the output is. Too much gain lets drift or noise saturate the next stage</td>
+<td>Power line hum, 60 Hz</td>
+<td>46%</td>
 </tr>
 </tbody>
 </table></div>
-<p><img alt="Generic second-order bandpass response on a normalized frequency axis, showing the passband and the falling response on both sides." src="../../assets/diagrams/bandpass-response.svg" /></p>
-<p><em>This plot shows a generic second-order bandpass response, calculated for illustration. It is not my design's response.</em></p>
-<blockquote>
-<p><strong>To be added:</strong> the filter topology, cutoff frequencies, order, gain, component values, and the reason for each choice.</p>
-</blockquote>
-<h3 id="matlab-analysis">MATLAB analysis</h3>
-<p>I used MATLAB to analyse the filter's theoretical values and efficiency.</p>
-<blockquote>
-<p><strong>To be added:</strong> the MATLAB script and its plots, in <code>analysis/</code>. The most useful plots are gain against frequency with the cutoffs marked, and the change in cutoff when parts vary within their tolerance.</p>
-</blockquote>
-<h2 id="testing-and-results">Testing and results</h2>
-<div class="scroll"><table>
-<thead>
-<tr>
-<th>Claim</th>
-<th>Evidence</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Filter designed</td>
-<td>Yes</td>
-</tr>
-<tr>
-<td>Behaviour analysed in theory</td>
-<td>Yes, in MATLAB</td>
-</tr>
-<tr>
-<td>Circuit-board concept developed</td>
-<td>Yes, by the team</td>
-</tr>
-<tr>
-<td>Filter response measured on hardware</td>
-<td><strong>No</strong></td>
-</tr>
-<tr>
-<td>Real EEG signals recorded or filtered</td>
-<td><strong>No</strong></td>
-</tr>
-</tbody>
-</table></div>
-<p>We did not have an ESP or similar module during the event, so we could not test the complete system. The results here are theoretical.</p>
-<h3 id="lessons-learned">Lessons learned</h3>
-<blockquote>
-<p><strong>To be added:</strong> two or three sentences on the hardest design decision, and on working with the team under time pressure.</p>
-</blockquote>
-<h2 id="next-steps">Next steps</h2>
-<p>Proposed test procedure for the filter:</p>
+<div class="figs n1 wide">
+<figure><img src="images/filter-response.png" width="1878" height="810" alt="MATLAB plot of filter gain against frequency, with bars showing 33 percent remaining at 0.25 Hz, 93 percent at 10 Hz and 46 percent at 60 Hz."><figcaption>The predicted response. These numbers come from software and were not measured on the circuit</figcaption></figure>
+</div>
+
+<h3 id="6-pitching-it-and-placing-third">6. Pitching it and placing third</h3>
+<p>Each team had up to 10 minutes to present, then 5 minutes of questions. We presented BiSy to a panel of specialist judges and placed third.</p>
+<p>The pitch went really well. The judges all really liked the idea, and we were able to answer all their questions easily.</p>
+<h3 id="7-what-comes-next">7. What comes next</h3>
 <ol>
-<li><strong>Bench response.</strong> Feed in a sine wave from a signal generator, step through the frequencies, and measure input and output on an oscilloscope. Compare the measured gain with the MATLAB curve.</li>
-<li><strong>Tolerance check.</strong> Measure the real component values and see whether they explain any difference.</li>
-<li><strong>Noise floor.</strong> Short the input and measure the output noise. It has to be small compared with an EEG signal at that point in the circuit.</li>
-<li><strong>Simulated EEG.</strong> Play a recorded, public EEG signal through a voltage divider with noise added, and compare the output with the original.</li>
-<li><strong>Human testing last.</strong> Connecting electrodes to a person needs battery power, proper isolation, current limiting and supervision.</li>
+<li>Get the filter working on the breadboard.</li>
+<li>Add the electrodes and differential amplifier.</li>
+<li>Add the ADC, ESP32 and microprocessor.</li>
+<li>Move to a custom circuit board with a simple app, and bring the cost down.</li>
 </ol>
+<h2 id="final-thoughts-and-what-i-learned">Final thoughts and what I learned</h2>
+<p>This was my first hackathon. I learned that solving a real problem and having a proof of concept are way more important than having some crazy, outlandish idea that isn't feasible.</p>
+<p>I also learned that how you pitch something makes a large difference.</p>
 <h2 id="references">References</h2>
 <ul>
-<li>McGill Physiology Virtual Lab, <a href="https://www.medicine.mcgill.ca/physio/vlab/biomed_signals/eeg_n.htm">EEG</a></li>
-<li>Texas Instruments, <a href="https://ti.com/document-viewer/lit/html/sboa228">Band-pass filtered amplifier circuit, SBOA228</a>, a worked example of one bandpass topology</li>
+<li>OpenBCI, <a href="https://shop.openbci.com/products/cyton-biosensing-board-8-channel">Cyton Biosensing Board</a>. Price checked December 2026. The photo of the board is credited to OpenBCI</li>
+<li>SURGE NeuroTech Club, <a href="https://github.com/SURGE-NeuroTech-Club/Neurohack-Fall-2026">hackathon repository</a></li>
 </ul>
 </article>
 </main>

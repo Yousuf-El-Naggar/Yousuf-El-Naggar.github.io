@@ -36,7 +36,7 @@ TEMPLATE = """<!DOCTYPE html>
 <title>{title} | Yousuf El-Naggar</title>
 <meta name="description" content="{summary}">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="{root}assets/css/site.css">
 </head>
 <body>
