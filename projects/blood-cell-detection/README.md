@@ -73,7 +73,7 @@ I used Otsu, then drew contours and marked the center of each cell. To tell the 
 
 Multi-Otsu was the big breakthrough. It uses a second threshold to add a third category, which separated white blood cells and platelets from red blood cells.
 
-### 7. The final pipeline
+### 7. Final steps
 
 ![Pipeline: a greyscale microscope image is split into three brightness classes with multi-Otsu, cleaned up, separated with watershed, and counted by cell type. A planned PyTorch detector will be compared on the same images.](../../assets/diagrams/blood-cell-pipeline.svg)
 
@@ -135,10 +135,9 @@ This project was really tedious and difficult. At the start, I didn't know how t
 
 ## How I used AI
 
-I built the thresholding steps (1 to 6) myself through trial and error. I used Claude (an AI assistant) to:
+I did steps 1 to 7 myself. For step 8, I used Claude (artificial intelligence) to:
 
 - build the evaluation that compares my detections with labelled images
-- debug and refine the final pipeline, including the watershed step and how cells are sorted by size
 - adapt the size settings to smaller images, adjust the boxes, and write the search that chose the final settings
 
 ## References
