@@ -17,7 +17,7 @@ PAGES = [p for p in ROOT.glob("projects/**/README.md")
 # Picture at the top of each page
 COVERS = {
     "projects/blood-cell-detection": "cells.png",
-    "projects/surge-biosensing-board": "filter.svg",
+    "projects/surge-biosensing-board": "filter-breadboard.jpg",
     "projects/tremor-measurement": "tremor.svg",
     "projects/ecg-front-end": "ecg.svg",
     "projects/pytorch-imaging": "network.svg",
@@ -26,7 +26,7 @@ COVERS = {
 CAPTIONS = {
     "projects/blood-cell-detection": '<p>Part of the program\'s output for one image. '
                                      'The full image is in <a href="#7-the-final-pipeline">step 7</a>.</p>',
-    "projects/surge-biosensing-board": "<p>Illustration only. This is not the team's circuit.</p>",
+    "projects/surge-biosensing-board": "<p>The filter circuit on a breadboard.</p>",
 }
 
 TEMPLATE = """<!DOCTYPE html>
@@ -77,8 +77,11 @@ def build(path):
     if folder in COVERS:
         art = COVERS[folder]
         note = CAPTIONS.get(folder, "")
-        cover = f'<div class="cover"><img src="{root}assets/art/{art}" width="720" height="420" alt="">{note}</div>'
-        body = body.replace('<div class="scroll">', cover + '<div class="scroll">', 1)
+        cover = f'<div class="cover"><img src="{root}assets/art/{art}" alt="">{note}</div>'
+        # The cover goes above the summary table, or above the first heading if there is none.
+        top = body.split("<h2", 1)[0]
+        spot = '<div class="scroll">' if '<div class="scroll">' in top else "<h2"
+        body = body.replace(spot, cover + spot, 1)
     summary = re.search(r"<h1.*?</h1>\s*<p>(.*?)</p>", body, re.S)[1]
     page = TEMPLATE.format(
         title=md.toc_tokens[0]["name"], body=body,
